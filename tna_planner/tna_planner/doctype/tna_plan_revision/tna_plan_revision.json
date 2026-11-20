@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "autoname": "format:{tna_plan}-R{revision_no}",
+ "creation": "2026-11-19 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tna_plan",
+  "revision_no",
+  "revision_type",
+  "cb_main",
+  "previous_target_date",
+  "new_target_date",
+  "previous_end_date",
+  "new_end_date",
+  "reason_section",
+  "reason",
+  "snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "tna_plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "TNA Plan",
+   "options": "TNA Plan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "revision_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Revision"
+  },
+  {
+   "fieldname": "revision_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Re-plan\nForecast Applied\nTemplate Change\nTarget Date Change\nManual Edit"
+  },
+  {
+   "fieldname": "cb_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "previous_target_date",
+   "fieldtype": "Date",
+   "label": "Previous Target"
+  },
+  {
+   "fieldname": "new_target_date",
+   "fieldtype": "Date",
+   "label": "New Target"
+  },
+  {
+   "fieldname": "previous_end_date",
+   "fieldtype": "Date",
+   "label": "Previous Planned End"
+  },
+  {
+   "fieldname": "new_end_date",
+   "fieldtype": "Date",
+   "label": "New Planned End"
+  },
+  {
+   "fieldname": "reason_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "snapshot",
+   "fieldtype": "JSON",
+   "label": "Activity Dates Before"
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-19 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TNA Planner",
+ "name": "TNA Plan Revision",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "TNA Planner"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "TNA Activity Owner"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "TNA Viewer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

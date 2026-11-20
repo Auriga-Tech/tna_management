@@ -1,0 +1,459 @@
+{
+ "title": "Apparel & Garments",
+ "category": "Apparel",
+ "description": "Export garment orders: lab dips, fit and PP samples, fabric and trims, cut-sew-finish, inspection and ex-factory. Two templates: new style (90 days) and repeat order (45 days).",
+ "activity_groups": [
+  [
+   "Order & Pre-production",
+   10
+  ],
+  [
+   "Design & Sampling",
+   20
+  ],
+  [
+   "Sourcing",
+   30
+  ],
+  [
+   "Production",
+   40
+  ],
+  [
+   "Quality",
+   50
+  ],
+  [
+   "Packing & Logistics",
+   60
+  ]
+ ],
+ "checklists": [
+  {
+   "name": "Tech Pack Review",
+   "items": [
+    "Measurement chart received",
+    "Fabric and trims specs confirmed",
+    "Artwork / labels received",
+    "Packing instructions received"
+   ]
+  },
+  {
+   "name": "Fabric Inspection",
+   "items": [
+    "4-point inspection done",
+    "Shade band approved",
+    "Shrinkage test passed",
+    "GSM / width checked"
+   ]
+  },
+  {
+   "name": "Pre-production Meeting",
+   "items": [
+    "PP sample comments reviewed",
+    "Cutting plan agreed",
+    "Line plan agreed",
+    "Trims in-house confirmed"
+   ]
+  },
+  {
+   "name": "Inline Inspection",
+   "items": [
+    "First output checked",
+    "Measurements within tolerance",
+    "Workmanship audit passed"
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "name": "Order Confirmation",
+   "group": "Order & Pre-production",
+   "duration": 2,
+   "mode": "Manual",
+   "milestone": 1,
+   "critical": 1,
+   "customer_visible": 1,
+   "description": "Order accepted, specifications and delivery date agreed."
+  },
+  {
+   "name": "Bill of Materials",
+   "group": "Order & Pre-production",
+   "duration": 2,
+   "mode": "Linked Document",
+   "linked_doctype": "BOM",
+   "auto_exists": 1,
+   "description": "BOM submitted for the item; completes at once if a default BOM already exists."
+  },
+  {
+   "name": "Work Order Release",
+   "group": "Production",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Work Order",
+   "critical": 1
+  },
+  {
+   "name": "Final Inspection",
+   "group": "Quality",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Quality Inspection",
+   "condition": "doc.inspection_type in (\"Outgoing\", \"In Process\") and doc.status == \"Accepted\"",
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Dispatch",
+   "group": "Packing & Logistics",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Delivery Note",
+   "milestone": 1,
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Tech Pack Review",
+   "group": "Order & Pre-production",
+   "duration": 2,
+   "mode": "Checklist",
+   "checklist": "Tech Pack Review"
+  },
+  {
+   "name": "Lab Dip Approval",
+   "group": "Design & Sampling",
+   "duration": 7,
+   "mode": "Approval",
+   "customer_visible": 1
+  },
+  {
+   "name": "Fit Sample Approval",
+   "group": "Design & Sampling",
+   "duration": 10,
+   "mode": "Approval",
+   "customer_visible": 1
+  },
+  {
+   "name": "PP Sample Approval",
+   "group": "Design & Sampling",
+   "duration": 7,
+   "mode": "Approval",
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Fabric Purchase Order",
+   "group": "Sourcing",
+   "duration": 3,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Order",
+   "condition": "\"fabric\" in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Trims Purchase Order",
+   "group": "Sourcing",
+   "duration": 3,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Order",
+   "condition": "\"trim\" in (item.item_group or \"\").lower() or \"access\" in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Fabric In-house",
+   "group": "Sourcing",
+   "duration": 20,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Receipt",
+   "condition": "\"fabric\" in (item.item_group or \"\").lower()",
+   "critical": 1
+  },
+  {
+   "name": "Trims In-house",
+   "group": "Sourcing",
+   "duration": 15,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Receipt",
+   "condition": "\"trim\" in (item.item_group or \"\").lower() or \"access\" in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Fabric Inspection",
+   "group": "Quality",
+   "duration": 3,
+   "mode": "Checklist",
+   "checklist": "Fabric Inspection"
+  },
+  {
+   "name": "Pre-production Meeting",
+   "group": "Production",
+   "duration": 1,
+   "mode": "Checklist",
+   "checklist": "Pre-production Meeting",
+   "mandatory": 1
+  },
+  {
+   "name": "Cutting",
+   "group": "Production",
+   "duration": 4,
+   "mode": "Manual"
+  },
+  {
+   "name": "Sewing",
+   "group": "Production",
+   "duration": 12,
+   "mode": "Manual",
+   "critical": 1
+  },
+  {
+   "name": "Inline Inspection",
+   "group": "Quality",
+   "duration": 2,
+   "mode": "Checklist",
+   "checklist": "Inline Inspection"
+  },
+  {
+   "name": "Finishing & Packing",
+   "group": "Packing & Logistics",
+   "duration": 5,
+   "mode": "Manual"
+  },
+  {
+   "name": "Shipping Documents",
+   "group": "Packing & Logistics",
+   "duration": 2,
+   "mode": "Manual",
+   "mandatory": 0
+  }
+ ],
+ "templates": [
+  {
+   "name": "Apparel - New Style (90 Days)",
+   "direction": "Backward",
+   "buffer": 2,
+   "description": "Backward from the ex-factory date. Cutting and sewing scale with order quantity.",
+   "activities": [
+    [
+     1,
+     "Order Confirmation",
+     2
+    ],
+    [
+     2,
+     "Tech Pack Review",
+     2,
+     "1"
+    ],
+    [
+     3,
+     "Lab Dip Approval",
+     7,
+     "2"
+    ],
+    [
+     4,
+     "Fit Sample Approval",
+     10,
+     "2"
+    ],
+    [
+     5,
+     "Bill of Materials",
+     2,
+     "2"
+    ],
+    [
+     6,
+     "Fabric Purchase Order",
+     3,
+     "3"
+    ],
+    [
+     7,
+     "Trims Purchase Order",
+     3,
+     "4SS+3"
+    ],
+    [
+     8,
+     "Fabric In-house",
+     20,
+     "6"
+    ],
+    [
+     9,
+     "Trims In-house",
+     15,
+     "7"
+    ],
+    [
+     10,
+     "Fabric Inspection",
+     3,
+     "8"
+    ],
+    [
+     11,
+     "PP Sample Approval",
+     7,
+     "4, 10SS"
+    ],
+    [
+     12,
+     "Pre-production Meeting",
+     1,
+     "11, 9"
+    ],
+    [
+     13,
+     "Work Order Release",
+     1,
+     "12, 5"
+    ],
+    [
+     14,
+     "Cutting",
+     4,
+     "13"
+    ],
+    [
+     15,
+     "Sewing",
+     12,
+     "14SS+2"
+    ],
+    [
+     16,
+     "Inline Inspection",
+     2,
+     "15SS+3"
+    ],
+    [
+     17,
+     "Finishing & Packing",
+     5,
+     "15FF+3"
+    ],
+    [
+     18,
+     "Final Inspection",
+     1,
+     "17"
+    ],
+    [
+     19,
+     "Shipping Documents",
+     2,
+     "18SS"
+    ],
+    [
+     20,
+     "Dispatch",
+     1,
+     "18"
+    ]
+   ],
+   "per_qty": {
+    "14": [
+     1500,
+     2,
+     10
+    ],
+    "15": [
+     800,
+     5,
+     30
+    ]
+   }
+  },
+  {
+   "name": "Apparel - Repeat Order (45 Days)",
+   "direction": "Backward",
+   "buffer": 1,
+   "description": "Repeat of an approved style: no sampling rounds.",
+   "activities": [
+    [
+     1,
+     "Order Confirmation",
+     1
+    ],
+    [
+     2,
+     "Bill of Materials",
+     1,
+     "1"
+    ],
+    [
+     3,
+     "Fabric Purchase Order",
+     2,
+     "1"
+    ],
+    [
+     4,
+     "Trims Purchase Order",
+     2,
+     "1"
+    ],
+    [
+     5,
+     "Fabric In-house",
+     15,
+     "3"
+    ],
+    [
+     6,
+     "Trims In-house",
+     10,
+     "4"
+    ],
+    [
+     7,
+     "Work Order Release",
+     1,
+     "5, 6, 2"
+    ],
+    [
+     8,
+     "Cutting",
+     3,
+     "7"
+    ],
+    [
+     9,
+     "Sewing",
+     10,
+     "8SS+1"
+    ],
+    [
+     10,
+     "Finishing & Packing",
+     4,
+     "9FF+2"
+    ],
+    [
+     11,
+     "Final Inspection",
+     1,
+     "10"
+    ],
+    [
+     12,
+     "Dispatch",
+     1,
+     "11"
+    ]
+   ],
+   "per_qty": {
+    "8": [
+     1500,
+     2,
+     8
+    ],
+    "9": [
+     800,
+     4,
+     25
+    ]
+   }
+  }
+ ]
+}

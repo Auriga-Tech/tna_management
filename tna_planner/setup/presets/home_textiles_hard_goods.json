@@ -1,0 +1,448 @@
+{
+ "title": "Home Textiles & Hard Goods",
+ "category": "Home Furnishing",
+ "description": "Home textiles (made-ups, rugs, cushions) and hard goods (furniture, d\u00e9cor, metal and wood craft): design and artwork approvals, material sourcing, making, finishing, drop test, packaging and container booking.",
+ "activity_groups": [
+  [
+   "Order & Pre-production",
+   10
+  ],
+  [
+   "Design & Sampling",
+   20
+  ],
+  [
+   "Sourcing",
+   30
+  ],
+  [
+   "Production",
+   40
+  ],
+  [
+   "Quality",
+   50
+  ],
+  [
+   "Packing & Logistics",
+   60
+  ]
+ ],
+ "checklists": [
+  {
+   "name": "Drop Test",
+   "items": [
+    "Carton drop test passed",
+    "Product intact after test",
+    "Report attached"
+   ]
+  },
+  {
+   "name": "Container Booking",
+   "items": [
+    "Booking confirmed with forwarder",
+    "Stuffing date agreed",
+    "Shipping documents drafted"
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "name": "Order Confirmation",
+   "group": "Order & Pre-production",
+   "duration": 2,
+   "mode": "Manual",
+   "milestone": 1,
+   "critical": 1,
+   "customer_visible": 1,
+   "description": "Order accepted, specifications and delivery date agreed."
+  },
+  {
+   "name": "Bill of Materials",
+   "group": "Order & Pre-production",
+   "duration": 2,
+   "mode": "Linked Document",
+   "linked_doctype": "BOM",
+   "auto_exists": 1,
+   "description": "BOM submitted for the item; completes at once if a default BOM already exists."
+  },
+  {
+   "name": "Work Order Release",
+   "group": "Production",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Work Order",
+   "critical": 1
+  },
+  {
+   "name": "Final Inspection",
+   "group": "Quality",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Quality Inspection",
+   "condition": "doc.inspection_type in (\"Outgoing\", \"In Process\") and doc.status == \"Accepted\"",
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Dispatch",
+   "group": "Packing & Logistics",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Delivery Note",
+   "milestone": 1,
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Design / Artwork Approval",
+   "group": "Design & Sampling",
+   "duration": 7,
+   "mode": "Approval",
+   "customer_visible": 1
+  },
+  {
+   "name": "Strike-off Approval",
+   "group": "Design & Sampling",
+   "duration": 7,
+   "mode": "Approval",
+   "customer_visible": 1
+  },
+  {
+   "name": "Sample Approval",
+   "group": "Design & Sampling",
+   "duration": 10,
+   "mode": "Approval",
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Yarn / Fabric Purchase Order",
+   "group": "Sourcing",
+   "duration": 3,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Order",
+   "condition": "\"yarn\" in (item.item_group or \"\").lower() or \"fabric\" in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Yarn / Fabric In-house",
+   "group": "Sourcing",
+   "duration": 15,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Receipt",
+   "condition": "\"yarn\" in (item.item_group or \"\").lower() or \"fabric\" in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Raw Material Purchase Order",
+   "group": "Sourcing",
+   "duration": 3,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Order",
+   "condition": "\"pack\" not in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Raw Material In-house",
+   "group": "Sourcing",
+   "duration": 15,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Receipt",
+   "condition": "\"pack\" not in (item.item_group or \"\").lower()",
+   "critical": 1
+  },
+  {
+   "name": "Packaging Artwork Approval",
+   "group": "Packing & Logistics",
+   "duration": 5,
+   "mode": "Approval",
+   "customer_visible": 1
+  },
+  {
+   "name": "Packaging Material Purchase Order",
+   "group": "Packing & Logistics",
+   "duration": 3,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Order",
+   "condition": "\"pack\" in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Packaging Material In-house",
+   "group": "Packing & Logistics",
+   "duration": 10,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Receipt",
+   "condition": "\"pack\" in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Dyeing & Printing",
+   "group": "Production",
+   "duration": 7,
+   "mode": "Manual"
+  },
+  {
+   "name": "Weaving / Stitching",
+   "group": "Production",
+   "duration": 12,
+   "mode": "Manual",
+   "critical": 1
+  },
+  {
+   "name": "Fabrication / Carpentry",
+   "group": "Production",
+   "duration": 15,
+   "mode": "Manual",
+   "critical": 1
+  },
+  {
+   "name": "Finishing & Polishing",
+   "group": "Production",
+   "duration": 7,
+   "mode": "Manual"
+  },
+  {
+   "name": "Drop Test",
+   "group": "Quality",
+   "duration": 1,
+   "mode": "Checklist",
+   "checklist": "Drop Test"
+  },
+  {
+   "name": "Packing",
+   "group": "Packing & Logistics",
+   "duration": 4,
+   "mode": "Manual"
+  },
+  {
+   "name": "Container Booking",
+   "group": "Packing & Logistics",
+   "duration": 2,
+   "mode": "Checklist",
+   "checklist": "Container Booking"
+  }
+ ],
+ "templates": [
+  {
+   "name": "Home Textiles (75 Days)",
+   "direction": "Backward",
+   "buffer": 2,
+   "activities": [
+    [
+     1,
+     "Order Confirmation",
+     2
+    ],
+    [
+     2,
+     "Design / Artwork Approval",
+     7,
+     "1"
+    ],
+    [
+     3,
+     "Bill of Materials",
+     2,
+     "1"
+    ],
+    [
+     4,
+     "Yarn / Fabric Purchase Order",
+     3,
+     "2"
+    ],
+    [
+     5,
+     "Yarn / Fabric In-house",
+     15,
+     "4"
+    ],
+    [
+     6,
+     "Strike-off Approval",
+     7,
+     "2"
+    ],
+    [
+     7,
+     "Dyeing & Printing",
+     7,
+     "5, 6"
+    ],
+    [
+     8,
+     "Work Order Release",
+     1,
+     "3, 5"
+    ],
+    [
+     9,
+     "Weaving / Stitching",
+     12,
+     "7SS+3, 8"
+    ],
+    [
+     10,
+     "Packaging Artwork Approval",
+     5,
+     "2"
+    ],
+    [
+     11,
+     "Packaging Material Purchase Order",
+     3,
+     "10"
+    ],
+    [
+     12,
+     "Packaging Material In-house",
+     10,
+     "11"
+    ],
+    [
+     13,
+     "Packing",
+     4,
+     "9FF+2, 12"
+    ],
+    [
+     14,
+     "Final Inspection",
+     1,
+     "13"
+    ],
+    [
+     15,
+     "Container Booking",
+     2,
+     "14SS-5"
+    ],
+    [
+     16,
+     "Dispatch",
+     1,
+     "14, 15"
+    ]
+   ],
+   "per_qty": {
+    "9": [
+     500,
+     5,
+     30
+    ]
+   }
+  },
+  {
+   "name": "Hard Goods (90 Days)",
+   "direction": "Backward",
+   "buffer": 2,
+   "activities": [
+    [
+     1,
+     "Order Confirmation",
+     2
+    ],
+    [
+     2,
+     "Design / Artwork Approval",
+     7,
+     "1"
+    ],
+    [
+     3,
+     "Sample Approval",
+     10,
+     "2"
+    ],
+    [
+     4,
+     "Bill of Materials",
+     2,
+     "3"
+    ],
+    [
+     5,
+     "Raw Material Purchase Order",
+     3,
+     "3"
+    ],
+    [
+     6,
+     "Raw Material In-house",
+     15,
+     "5"
+    ],
+    [
+     7,
+     "Work Order Release",
+     1,
+     "4, 6"
+    ],
+    [
+     8,
+     "Fabrication / Carpentry",
+     15,
+     "7"
+    ],
+    [
+     9,
+     "Finishing & Polishing",
+     7,
+     "8FF+3"
+    ],
+    [
+     10,
+     "Packaging Artwork Approval",
+     5,
+     "3"
+    ],
+    [
+     11,
+     "Packaging Material Purchase Order",
+     3,
+     "10"
+    ],
+    [
+     12,
+     "Packaging Material In-house",
+     10,
+     "11"
+    ],
+    [
+     13,
+     "Drop Test",
+     1,
+     "12, 9SS+2"
+    ],
+    [
+     14,
+     "Packing",
+     4,
+     "9, 13"
+    ],
+    [
+     15,
+     "Final Inspection",
+     1,
+     "14"
+    ],
+    [
+     16,
+     "Container Booking",
+     2,
+     "15SS-5"
+    ],
+    [
+     17,
+     "Dispatch",
+     1,
+     "15, 16"
+    ]
+   ],
+   "per_qty": {
+    "8": [
+     200,
+     7,
+     40
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "title": "Engineering Make-to-Order",
+ "category": "Engineering",
+ "description": "Fabrication and machined parts to customer drawings: drawing approval, BOM release, material procurement, incoming inspection, machining and sub-contract processing, assembly, FAI and dispatch.",
+ "activity_groups": [
+  [
+   "Order & Pre-production",
+   10
+  ],
+  [
+   "Design & Sampling",
+   20
+  ],
+  [
+   "Sourcing",
+   30
+  ],
+  [
+   "Production",
+   40
+  ],
+  [
+   "Quality",
+   50
+  ],
+  [
+   "Packing & Logistics",
+   60
+  ]
+ ],
+ "checklists": [
+  {
+   "name": "Dispatch Documentation",
+   "items": [
+    "Test certificates attached",
+    "Material certificates (MTC) attached",
+    "Packing list ready",
+    "Invoice drafted"
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "name": "Order Confirmation",
+   "group": "Order & Pre-production",
+   "duration": 2,
+   "mode": "Manual",
+   "milestone": 1,
+   "critical": 1,
+   "customer_visible": 1,
+   "description": "Order accepted, specifications and delivery date agreed."
+  },
+  {
+   "name": "Bill of Materials",
+   "group": "Order & Pre-production",
+   "duration": 2,
+   "mode": "Linked Document",
+   "linked_doctype": "BOM",
+   "auto_exists": 1,
+   "description": "BOM submitted for the item; completes at once if a default BOM already exists."
+  },
+  {
+   "name": "Work Order Release",
+   "group": "Production",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Work Order",
+   "critical": 1
+  },
+  {
+   "name": "Final Inspection",
+   "group": "Quality",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Quality Inspection",
+   "condition": "doc.inspection_type in (\"Outgoing\", \"In Process\") and doc.status == \"Accepted\"",
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Dispatch",
+   "group": "Packing & Logistics",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Delivery Note",
+   "milestone": 1,
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Drawing Submission",
+   "group": "Design & Sampling",
+   "duration": 5,
+   "mode": "Manual",
+   "attachment": 1
+  },
+  {
+   "name": "Drawing Approval",
+   "group": "Design & Sampling",
+   "duration": 5,
+   "mode": "Approval",
+   "critical": 1,
+   "customer_visible": 1
+  },
+  {
+   "name": "Material Request",
+   "group": "Sourcing",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Material Request"
+  },
+  {
+   "name": "Raw Material Purchase Order",
+   "group": "Sourcing",
+   "duration": 3,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Order",
+   "condition": "\"pack\" not in (item.item_group or \"\").lower()"
+  },
+  {
+   "name": "Raw Material In-house",
+   "group": "Sourcing",
+   "duration": 15,
+   "mode": "Linked Document",
+   "linked_doctype": "Purchase Receipt",
+   "condition": "\"pack\" not in (item.item_group or \"\").lower()",
+   "critical": 1
+  },
+  {
+   "name": "Incoming Inspection",
+   "group": "Quality",
+   "duration": 1,
+   "mode": "Linked Document",
+   "linked_doctype": "Quality Inspection",
+   "condition": "doc.inspection_type == \"Incoming\" and doc.status == \"Accepted\""
+  },
+  {
+   "name": "Machining / Fabrication",
+   "group": "Production",
+   "duration": 10,
+   "mode": "Manual",
+   "critical": 1
+  },
+  {
+   "name": "Sub-contract Processing",
+   "group": "Production",
+   "duration": 7,
+   "mode": "Manual",
+   "mandatory": 0
+  },
+  {
+   "name": "Assembly",
+   "group": "Production",
+   "duration": 5,
+   "mode": "Manual"
+  },
+  {
+   "name": "Dispatch Documentation",
+   "group": "Packing & Logistics",
+   "duration": 1,
+   "mode": "Checklist",
+   "checklist": "Dispatch Documentation"
+  }
+ ],
+ "templates": [
+  {
+   "name": "Engineering MTO (60 Days)",
+   "direction": "Backward",
+   "buffer": 2,
+   "activities": [
+    [
+     1,
+     "Order Confirmation",
+     2
+    ],
+    [
+     2,
+     "Drawing Submission",
+     5,
+     "1"
+    ],
+    [
+     3,
+     "Drawing Approval",
+     5,
+     "2"
+    ],
+    [
+     4,
+     "Bill of Materials",
+     2,
+     "3"
+    ],
+    [
+     5,
+     "Material Request",
+     1,
+     "4"
+    ],
+    [
+     6,
+     "Raw Material Purchase Order",
+     3,
+     "5"
+    ],
+    [
+     7,
+     "Raw Material In-house",
+     15,
+     "6"
+    ],
+    [
+     8,
+     "Incoming Inspection",
+     1,
+     "7"
+    ],
+    [
+     9,
+     "Work Order Release",
+     1,
+     "8"
+    ],
+    [
+     10,
+     "Machining / Fabrication",
+     10,
+     "9"
+    ],
+    [
+     11,
+     "Sub-contract Processing",
+     7,
+     "10"
+    ],
+    [
+     12,
+     "Assembly",
+     5,
+     "11"
+    ],
+    [
+     13,
+     "Final Inspection",
+     1,
+     "12"
+    ],
+    [
+     14,
+     "Dispatch Documentation",
+     1,
+     "13SS"
+    ],
+    [
+     15,
+     "Dispatch",
+     1,
+     "13, 14"
+    ]
+   ]
+  }
+ ]
+}

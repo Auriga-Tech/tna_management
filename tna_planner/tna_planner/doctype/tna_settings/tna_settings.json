@@ -1,0 +1,439 @@
+{
+ "actions": [],
+ "creation": "2026-11-19 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "enabled",
+  "default_company",
+  "default_template_category",
+  "cb_general",
+  "fallback_owner",
+  "missing_owner_policy",
+  "restrict_plans_to_owner",
+  "reference_section",
+  "reference_doctypes",
+  "linked_section",
+  "linked_doctypes",
+  "scheduling_tab",
+  "scheduling_direction",
+  "day_mode",
+  "holiday_list",
+  "count_start_day",
+  "buffer_days",
+  "cb_sched",
+  "overflow_policy",
+  "past_start_policy",
+  "successor_shift",
+  "execution_tab",
+  "linking_mode",
+  "predecessor_enforcement",
+  "allow_backdated_actuals",
+  "max_backdate_days",
+  "cb_exec",
+  "delay_reason_mandatory",
+  "remarks_mandatory_on_completion",
+  "owner_only_updates",
+  "allow_skip",
+  "default_qty_threshold",
+  "assignment_section",
+  "create_assignments",
+  "assignment_timing",
+  "cb_assign",
+  "mirror_to_erpnext",
+  "alerts_tab",
+  "at_risk_days",
+  "color_on_track",
+  "color_at_risk",
+  "color_delayed",
+  "color_pending",
+  "cb_alerts",
+  "enable_notifications",
+  "notify_in_system",
+  "notify_by_email",
+  "remind_before_days",
+  "overdue_reminder_every",
+  "send_daily_digest",
+  "digest_hour",
+  "escalation_section",
+  "escalation_levels"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable TNA Planner"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "default_template_category",
+   "fieldtype": "Link",
+   "label": "Default Template Category",
+   "options": "TNA Template Category"
+  },
+  {
+   "fieldname": "cb_general",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fallback_owner",
+   "fieldtype": "Link",
+   "label": "Fallback Activity Owner",
+   "options": "User"
+  },
+  {
+   "default": "Assign Plan Owner",
+   "fieldname": "missing_owner_policy",
+   "fieldtype": "Select",
+   "label": "When No Owner Is Found",
+   "options": "Assign Plan Owner\nAssign Fallback Owner\nBlock"
+  },
+  {
+   "description": "TNA Managers and System Managers always see every plan",
+   "fieldname": "restrict_plans_to_owner",
+   "fieldtype": "Check",
+   "label": "Planners See Only Their Own Plans"
+  },
+  {
+   "description": "Documents a TNA plan can be created from, and how their fields map.",
+   "fieldname": "reference_section",
+   "fieldtype": "Section Break",
+   "label": "Plan Sources"
+  },
+  {
+   "fieldname": "reference_doctypes",
+   "fieldtype": "Table",
+   "label": "Reference DocTypes",
+   "options": "TNA Reference DocType"
+  },
+  {
+   "description": "Transactions that move activities forward. Enabling a row adds TNA fields to that document.",
+   "fieldname": "linked_section",
+   "fieldtype": "Section Break",
+   "label": "Progress From Documents"
+  },
+  {
+   "fieldname": "linked_doctypes",
+   "fieldtype": "Table",
+   "label": "Linked DocTypes",
+   "options": "TNA Linked DocType"
+  },
+  {
+   "fieldname": "scheduling_tab",
+   "fieldtype": "Tab Break",
+   "label": "Scheduling"
+  },
+  {
+   "default": "Backward",
+   "description": "Backward: work back from the target date. Forward: start from the order date.",
+   "fieldname": "scheduling_direction",
+   "fieldtype": "Select",
+   "label": "Default Scheduling Direction",
+   "options": "Backward\nForward"
+  },
+  {
+   "default": "Working Days",
+   "fieldname": "day_mode",
+   "fieldtype": "Select",
+   "label": "Day Mode",
+   "options": "Working Days\nCalendar Days"
+  },
+  {
+   "description": "Blank: the company's default holiday list",
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "default": "1",
+   "description": "A 1-day activity starts and ends on the same day",
+   "fieldname": "count_start_day",
+   "fieldtype": "Check",
+   "label": "Duration Includes Start Day"
+  },
+  {
+   "default": "0",
+   "fieldname": "buffer_days",
+   "fieldtype": "Int",
+   "label": "Buffer Days Before Target"
+  },
+  {
+   "fieldname": "cb_sched",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Warn",
+   "fieldname": "overflow_policy",
+   "fieldtype": "Select",
+   "label": "When The Plan Ends After The Target",
+   "options": "Warn\nBlock\nCompress\nAllow As At Risk"
+  },
+  {
+   "default": "Warn",
+   "fieldname": "past_start_policy",
+   "fieldtype": "Select",
+   "label": "When A Backward Plan Starts In The Past",
+   "options": "Warn\nBlock\nShift To Today"
+  },
+  {
+   "default": "Suggest",
+   "description": "Suggest: show the forecast and let the planner apply it. Auto: move later activities automatically.",
+   "fieldname": "successor_shift",
+   "fieldtype": "Select",
+   "label": "When An Activity Slips",
+   "options": "Suggest\nAuto\nNone"
+  },
+  {
+   "fieldname": "execution_tab",
+   "fieldtype": "Tab Break",
+   "label": "Execution"
+  },
+  {
+   "default": "Auto With Manual Override",
+   "fieldname": "linking_mode",
+   "fieldtype": "Select",
+   "label": "Document Linking",
+   "options": "Auto With Manual Override\nAuto\nManual"
+  },
+  {
+   "default": "Warn",
+   "fieldname": "predecessor_enforcement",
+   "fieldtype": "Select",
+   "label": "Starting Before Predecessors Finish",
+   "options": "Warn\nBlock\nOff"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_backdated_actuals",
+   "fieldtype": "Check",
+   "label": "Allow Back-dated Actual Dates"
+  },
+  {
+   "default": "7",
+   "depends_on": "allow_backdated_actuals",
+   "fieldname": "max_backdate_days",
+   "fieldtype": "Int",
+   "label": "Maximum Back-dated Days"
+  },
+  {
+   "fieldname": "cb_exec",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "delay_reason_mandatory",
+   "fieldtype": "Check",
+   "label": "Delay Reason Mandatory When Late"
+  },
+  {
+   "fieldname": "remarks_mandatory_on_completion",
+   "fieldtype": "Check",
+   "label": "Remarks Mandatory On Completion"
+  },
+  {
+   "default": "1",
+   "description": "Owner, backup, TNA Planner and TNA Manager can update",
+   "fieldname": "owner_only_updates",
+   "fieldtype": "Check",
+   "label": "Only Owners Update Their Activities"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_skip",
+   "fieldtype": "Check",
+   "label": "Allow Skipping Non-mandatory Activities"
+  },
+  {
+   "default": "100",
+   "fieldname": "default_qty_threshold",
+   "fieldtype": "Percent",
+   "label": "Quantity Completion Threshold"
+  },
+  {
+   "fieldname": "assignment_section",
+   "fieldtype": "Section Break",
+   "label": "Assignment"
+  },
+  {
+   "default": "1",
+   "fieldname": "create_assignments",
+   "fieldtype": "Check",
+   "label": "Assign Activities To Owners"
+  },
+  {
+   "default": "When Predecessors Complete",
+   "fieldname": "assignment_timing",
+   "fieldtype": "Select",
+   "label": "Assign",
+   "options": "When Predecessors Complete\nAt Activation"
+  },
+  {
+   "fieldname": "cb_assign",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "None",
+   "fieldname": "mirror_to_erpnext",
+   "fieldtype": "Select",
+   "label": "Mirror To ERPNext Projects",
+   "options": "None\nTask\nProject And Tasks"
+  },
+  {
+   "fieldname": "alerts_tab",
+   "fieldtype": "Tab Break",
+   "label": "Health & Alerts"
+  },
+  {
+   "default": "2",
+   "description": "An activity not started within this many days of its planned end is At Risk",
+   "fieldname": "at_risk_days",
+   "fieldtype": "Int",
+   "label": "At-risk Window (Days)"
+  },
+  {
+   "default": "#2e7d32",
+   "fieldname": "color_on_track",
+   "fieldtype": "Color",
+   "label": "On Track Colour"
+  },
+  {
+   "default": "#ef8c00",
+   "fieldname": "color_at_risk",
+   "fieldtype": "Color",
+   "label": "At Risk Colour"
+  },
+  {
+   "default": "#d32f2f",
+   "fieldname": "color_delayed",
+   "fieldtype": "Color",
+   "label": "Delayed Colour"
+  },
+  {
+   "default": "#9e9e9e",
+   "fieldname": "color_pending",
+   "fieldtype": "Color",
+   "label": "Not Due Colour"
+  },
+  {
+   "fieldname": "cb_alerts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_notifications",
+   "fieldtype": "Check",
+   "label": "Enable Notifications"
+  },
+  {
+   "default": "1",
+   "depends_on": "enable_notifications",
+   "fieldname": "notify_in_system",
+   "fieldtype": "Check",
+   "label": "System Notification"
+  },
+  {
+   "default": "1",
+   "depends_on": "enable_notifications",
+   "fieldname": "notify_by_email",
+   "fieldtype": "Check",
+   "label": "Email"
+  },
+  {
+   "default": "2",
+   "depends_on": "enable_notifications",
+   "fieldname": "remind_before_days",
+   "fieldtype": "Int",
+   "label": "Remind Before Due (Days)"
+  },
+  {
+   "default": "1",
+   "depends_on": "enable_notifications",
+   "fieldname": "overdue_reminder_every",
+   "fieldtype": "Int",
+   "label": "Repeat Overdue Reminder Every (Days)"
+  },
+  {
+   "default": "1",
+   "depends_on": "enable_notifications",
+   "fieldname": "send_daily_digest",
+   "fieldtype": "Check",
+   "label": "Send Daily Digest"
+  },
+  {
+   "default": "9",
+   "depends_on": "send_daily_digest",
+   "fieldname": "digest_hour",
+   "fieldtype": "Int",
+   "label": "Digest Hour (0-23)"
+  },
+  {
+   "depends_on": "enable_notifications",
+   "fieldname": "escalation_section",
+   "fieldtype": "Section Break",
+   "label": "Escalation"
+  },
+  {
+   "fieldname": "escalation_levels",
+   "fieldtype": "Table",
+   "label": "Escalation Levels",
+   "options": "TNA Escalation Level"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-19 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TNA Planner",
+ "name": "TNA Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "TNA Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "TNA Planner"
+  },
+  {
+   "read": 1,
+   "role": "TNA Activity Owner"
+  },
+  {
+   "read": 1,
+   "role": "TNA Viewer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
