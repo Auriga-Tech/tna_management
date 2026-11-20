@@ -9,7 +9,12 @@ import frappe
 
 
 def _skip(doc):
-	return doc.doctype.startswith("TNA ") or frappe.flags.in_install or frappe.flags.in_migrate or frappe.flags.in_patch
+	return (
+		doc.doctype.startswith("TNA ")
+		or frappe.flags.in_install
+		or frappe.flags.in_migrate
+		or frappe.flags.in_patch
+	)
 
 
 def handle(doc, method=None):
@@ -17,7 +22,12 @@ def handle(doc, method=None):
 		return
 	from tna_planner.integrations import linking, reference
 
-	if method in ("on_submit", "on_cancel", "before_cancel", "on_update_after_submit") and reference.reference_config(doc.doctype):
+	if method in (
+		"on_submit",
+		"on_cancel",
+		"before_cancel",
+		"on_update_after_submit",
+	) and reference.reference_config(doc.doctype):
 		reference.on_document_event(doc, method)
 	if method in ("on_submit", "on_cancel", "on_update", "on_trash") and linking.linked_config(doc.doctype):
 		linking.on_document_event(doc, method)

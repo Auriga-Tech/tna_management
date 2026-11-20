@@ -85,10 +85,16 @@ class TNAPlanActivity(Document):
 				frappe.throw(_("{0} cannot be in the future.").format(label))
 			if value < today_ and not is_manager():
 				if not settings.allow_backdated_actuals:
-					frappe.throw(_("{0} must be today. Back-dated entries are switched off in TNA Settings.").format(label))
+					frappe.throw(
+						_("{0} must be today. Back-dated entries are switched off in TNA Settings.").format(
+							label
+						)
+					)
 				if settings.max_backdate_days and date_diff(today_, value) > cint(settings.max_backdate_days):
 					frappe.throw(
-						_("{0} can be at most {1} days in the past.").format(label, settings.max_backdate_days)
+						_("{0} can be at most {1} days in the past.").format(
+							label, settings.max_backdate_days
+						)
 					)
 		if self.actual_start and self.actual_end and getdate(self.actual_end) < getdate(self.actual_start):
 			frappe.throw(_("Actual End cannot be before Actual Start."))
@@ -127,12 +133,18 @@ class TNAPlanActivity(Document):
 			return
 		open_preds = frappe.get_all(
 			"TNA Plan Activity",
-			filters={"tna_plan": self.tna_plan, "sequence": ["in", [link.seq for link in links if link.type in ("FS", "FF")]], "status": ["not in", DONE_STATES]},
+			filters={
+				"tna_plan": self.tna_plan,
+				"sequence": ["in", [link.seq for link in links if link.type in ("FS", "FF")]],
+				"status": ["not in", DONE_STATES],
+			},
 			pluck="activity",
 		)
 		if not open_preds:
 			return
-		message = _("{0} starts before its predecessors are finished: {1}").format(self.activity, ", ".join(open_preds))
+		message = _("{0} starts before its predecessors are finished: {1}").format(
+			self.activity, ", ".join(open_preds)
+		)
 		if policy == "Block" and not self.flags.from_linking:
 			frappe.throw(message, title=_("Predecessors Open"))
 		frappe.msgprint(message, indicator="orange", alert=True)
@@ -144,7 +156,10 @@ class TNAPlanActivity(Document):
 			frappe.throw(_("{0} completes when it is approved. Use Send for Approval.").format(self.activity))
 		missing = [c.check_item for c in self.checklist if c.mandatory and not c.checked]
 		if missing:
-			frappe.throw(_("Complete the mandatory checks first: {0}").format(", ".join(missing)), title=_("Checklist Incomplete"))
+			frappe.throw(
+				_("Complete the mandatory checks first: {0}").format(", ".join(missing)),
+				title=_("Checklist Incomplete"),
+			)
 		if self.flags.from_linking or self.flags.from_approval:
 			return
 		if master.requires_attachment and not frappe.db.exists(
@@ -160,7 +175,10 @@ class TNAPlanActivity(Document):
 			and getdate(self.actual_end) > getdate(self.planned_end)
 			and not self.delay_reason
 		):
-			frappe.throw(_("{0} finished after its planned end. Select a Delay Reason.").format(self.activity), title=_("Delay Reason Needed"))
+			frappe.throw(
+				_("{0} finished after its planned end. Select a Delay Reason.").format(self.activity),
+				title=_("Delay Reason Needed"),
+			)
 
 	def update_checklist_stamps(self):
 		before = {c.name: c.checked for c in (self.prev.checklist if self.prev else [])}
@@ -209,7 +227,16 @@ class TNAPlanActivity(Document):
 			assignments.reassign(self, prev.owner_user)
 		date_fields = ("planned_start", "planned_end", "actual_start", "actual_end")
 		if prev.status == self.status and any(prev.get(f) != self.get(f) for f in date_fields):
-			log(self.tna_plan, "Dates Changed", self, remarks=", ".join(f"{self.meta.get_label(f)}: {self.get(f)}" for f in date_fields if prev.get(f) != self.get(f)))
+			log(
+				self.tna_plan,
+				"Dates Changed",
+				self,
+				remarks=", ".join(
+					f"{self.meta.get_label(f)}: {self.get(f)}"
+					for f in date_fields
+					if prev.get(f) != self.get(f)
+				),
+			)
 
 		from tna_planner.integrations import erpnext_mirror
 
@@ -221,7 +248,12 @@ class TNAPlanActivity(Document):
 
 	def on_trash(self):
 		plan_status = frappe.db.get_value("TNA Plan", self.tna_plan, "status")
-		if plan_status not in ("Draft", None) and not self.flags.from_plan_action and not frappe.flags.in_plan_delete and not is_manager():
+		if (
+			plan_status not in ("Draft", None)
+			and not self.flags.from_plan_action
+			and not frappe.flags.in_plan_delete
+			and not is_manager()
+		):
 			frappe.throw(_("Activities of an active plan cannot be deleted. Skip or cancel them instead."))
 		assignments.unassign(self)
 
@@ -234,7 +266,9 @@ def _get(name, ptype="write"):
 
 
 @frappe.whitelist()
-def set_status(name, status, actual_date=None, remarks=None, delay_reason=None, delay_remarks=None, progress=None):
+def set_status(
+	name, status, actual_date=None, remarks=None, delay_reason=None, delay_remarks=None, progress=None
+):
 	"""Quick status update used by the form, list and bulk dialogs."""
 	doc = _get(name)
 	doc.status = status
@@ -280,11 +314,20 @@ def send_for_approval(name, remarks=None):
 	max_rounds = cint(frappe.get_cached_value("TNA Activity", doc.activity, "max_approval_rounds"))
 	next_round = cint(doc.approval_round) + 1
 	if max_rounds and next_round > max_rounds:
-		frappe.msgprint(_("This is round {0}, beyond the usual maximum of {1}.").format(next_round, max_rounds), indicator="orange")
+		frappe.msgprint(
+			_("This is round {0}, beyond the usual maximum of {1}.").format(next_round, max_rounds),
+			indicator="orange",
+		)
 	doc.approval_round = next_round
 	doc.append(
 		"approval_rounds",
-		{"round": next_round, "result": "Pending", "submitted_by": frappe.session.user, "submitted_on": now_datetime(), "comments": remarks},
+		{
+			"round": next_round,
+			"result": "Pending",
+			"submitted_by": frappe.session.user,
+			"submitted_on": now_datetime(),
+			"comments": remarks,
+		},
 	)
 	doc.status = "Pending Approval"
 	doc.save()
@@ -298,7 +341,10 @@ def _check_approver(doc):
 	role = frappe.get_cached_value("TNA Activity", doc.activity, "approver_role")
 	if is_manager() or (role and role in frappe.get_roles()):
 		return
-	frappe.throw(_("Only users with the {0} role can decide this approval.").format(role or "TNA Manager"), frappe.PermissionError)
+	frappe.throw(
+		_("Only users with the {0} role can decide this approval.").format(role or "TNA Manager"),
+		frappe.PermissionError,
+	)
 
 
 @frappe.whitelist()
@@ -344,7 +390,13 @@ def run_custom_handler(doc):
 	result = frappe.get_attr(path)(doc)
 	if not result:
 		return False
-	doc.update({k: v for k, v in result.items() if k in ("status", "actual_start", "actual_end", "progress", "remarks")})
+	doc.update(
+		{
+			k: v
+			for k, v in result.items()
+			if k in ("status", "actual_start", "actual_end", "progress", "remarks")
+		}
+	)
 	doc.flags.from_linking = True
 	doc.flags.from_plan_action = True
 	doc.flags.ignore_permissions = True
@@ -361,7 +413,11 @@ def check_custom_handler(name):
 def run_all_custom_handlers():
 	for name in frappe.get_all(
 		"TNA Plan Activity",
-		filters={"completion_mode": "Custom Handler", "status": ["not in", DONE_STATES], "plan_status": ["in", ("Planned", "In Progress")]},
+		filters={
+			"completion_mode": "Custom Handler",
+			"status": ["not in", DONE_STATES],
+			"plan_status": ["in", ("Planned", "In Progress")],
+		},
 		pluck="name",
 	):
 		try:
@@ -370,3 +426,38 @@ def run_all_custom_handlers():
 		except Exception:
 			frappe.db.rollback()
 			frappe.log_error(title=_("TNA Planner: custom handler failed for {0}").format(name))
+
+
+@frappe.whitelist()
+def get_events(start, end, filters=None):
+	"""Calendar / Gantt events, coloured by health. Respects permissions."""
+	settings = get_settings()
+	colors = {
+		"On Track": settings.color_on_track,
+		"At Risk": settings.color_at_risk,
+		"Delayed": settings.color_delayed,
+		"Completed On Time": settings.color_on_track,
+		"Completed Late": settings.color_at_risk,
+	}
+	conditions = [["planned_start", "<=", end], ["planned_end", ">=", start], ["status", "!=", "Cancelled"]]
+	conditions += frappe.parse_json(filters) if filters else []
+	rows = frappe.get_list(
+		"TNA Plan Activity",
+		filters=conditions,
+		fields=[
+			"name",
+			"activity",
+			"tna_plan",
+			"planned_start",
+			"planned_end",
+			"progress",
+			"health",
+			"status",
+		],
+		limit_page_length=0,
+	)
+	for r in rows:
+		r.activity = f"{r.activity} · {r.tna_plan}"
+		r.allDay = 1
+		r.color = colors.get(r.health) or settings.color_pending
+	return rows

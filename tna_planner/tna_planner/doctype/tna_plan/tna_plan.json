@@ -5,6 +5,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "plan_tab",
   "naming_series",
   "plan_title",
   "status",
@@ -17,6 +18,9 @@
   "tna_template",
   "template_version",
   "responsibility_rule",
+  "schedule_view_section",
+  "schedule_html",
+  "details_tab",
   "reference_section",
   "reference_doctype",
   "reference_name",
@@ -45,8 +49,6 @@
   "baseline_end_date",
   "projected_end_date",
   "slack_days",
-  "schedule_view_section",
-  "schedule_html",
   "tracking_section",
   "progress",
   "activity_count",
@@ -65,6 +67,11 @@
   "remarks"
  ],
  "fields": [
+  {
+   "fieldname": "plan_tab",
+   "fieldtype": "Tab Break",
+   "label": "Plan"
+  },
   {
    "default": "TNA-.YYYY.-",
    "fieldname": "naming_series",
@@ -153,6 +160,21 @@
    "fieldtype": "Link",
    "label": "Responsibility Rule",
    "options": "TNA Responsibility Rule"
+  },
+  {
+   "fieldname": "schedule_view_section",
+   "fieldtype": "Section Break",
+   "label": "Activities"
+  },
+  {
+   "fieldname": "schedule_html",
+   "fieldtype": "HTML",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
   },
   {
    "fieldname": "reference_section",
@@ -328,16 +350,6 @@
    "label": "Slack (Days)",
    "no_copy": 1,
    "read_only": 1
-  },
-  {
-   "fieldname": "schedule_view_section",
-   "fieldtype": "Section Break",
-   "label": "Activities"
-  },
-  {
-   "fieldname": "schedule_html",
-   "fieldtype": "HTML",
-   "label": "Schedule"
   },
   {
    "collapsible": 1,

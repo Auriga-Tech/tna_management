@@ -44,7 +44,9 @@ def on_activate(plan_name):
 				}
 			).insert(ignore_permissions=True)
 			plan.db_set("project", project.name)
-		for name in frappe.get_all("TNA Plan Activity", filters={"tna_plan": plan_name, "task": ["is", "not set"]}, pluck="name"):
+		for name in frappe.get_all(
+			"TNA Plan Activity", filters={"tna_plan": plan_name, "task": ["is", "not set"]}, pluck="name"
+		):
 			_create_task(frappe.get_doc("TNA Plan Activity", name), plan)
 	except Exception:
 		frappe.log_error(title=_("TNA Planner: could not mirror plan {0} to ERPNext").format(plan_name))
@@ -89,6 +91,8 @@ def sync_activity(act):
 def on_cancel(plan_name):
 	if _mode() == "None":
 		return
-	for task in frappe.get_all("TNA Plan Activity", filters={"tna_plan": plan_name, "task": ["is", "set"]}, pluck="task"):
+	for task in frappe.get_all(
+		"TNA Plan Activity", filters={"tna_plan": plan_name, "task": ["is", "set"]}, pluck="task"
+	):
 		if frappe.db.get_value("Task", task, "status") != "Completed":
 			frappe.db.set_value("Task", task, "status", "Cancelled")

@@ -11,12 +11,14 @@ class TNAActivity(Document):
 		if self.completion_mode == "Linked Document":
 			if not self.linked_doctype:
 				frappe.throw(_("Choose the Linked DocType that completes this activity."))
-			enabled = {r.linked_doctype for r in frappe.get_cached_doc("TNA Settings").linked_doctypes if r.enabled}
+			enabled = {
+				r.linked_doctype for r in frappe.get_cached_doc("TNA Settings").linked_doctypes if r.enabled
+			}
 			if self.linked_doctype not in enabled:
 				frappe.msgprint(
-					_("{0} is not enabled under Progress From Documents in TNA Settings, so it will not progress this activity until you enable it.").format(
-						self.linked_doctype
-					),
+					_(
+						"{0} is not enabled under Progress From Documents in TNA Settings, so it will not progress this activity until you enable it."
+					).format(self.linked_doctype),
 					indicator="orange",
 				)
 		else:
@@ -33,4 +35,8 @@ class TNAActivity(Document):
 		if self.completion_mode == "Custom Handler":
 			handlers = frappe.get_hooks("tna_completion_handlers") or []
 			if self.custom_handler not in handlers:
-				frappe.throw(_("{0} is not registered in any app's tna_completion_handlers hook.").format(self.custom_handler or _("The handler")))
+				frappe.throw(
+					_("{0} is not registered in any app's tna_completion_handlers hook.").format(
+						self.custom_handler or _("The handler")
+					)
+				)

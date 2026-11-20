@@ -59,3 +59,4 @@ jspm_packages/
 
 # graphify generated output
 graphify-out/
+.ruff_cache/

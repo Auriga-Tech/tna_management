@@ -49,7 +49,13 @@ def make_item(code, group, is_stock=1):
 	return ensure(
 		"Item",
 		code,
-		{"item_code": code, "item_name": code, "item_group": group, "stock_uom": "Nos", "is_stock_item": is_stock},
+		{
+			"item_code": code,
+			"item_name": code,
+			"item_group": group,
+			"stock_uom": "Nos",
+			"is_stock_item": is_stock,
+		},
 	)
 
 
@@ -59,7 +65,9 @@ def warehouse(company_name):
 
 def make_sales_order(item_code, qty=1000, days=90, lines=1):
 	comp = company()
-	ensure("Customer", "_TNA Test Customer", {"customer_name": "_TNA Test Customer", "customer_type": "Company"})
+	ensure(
+		"Customer", "_TNA Test Customer", {"customer_name": "_TNA Test Customer", "customer_type": "Company"}
+	)
 	so = frappe.get_doc(
 		{
 			"doctype": "Sales Order",

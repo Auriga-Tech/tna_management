@@ -56,7 +56,9 @@ def load(preset):
 
 	for name, seq in data.get("activity_groups", []):
 		if not frappe.db.exists("TNA Activity Group", name):
-			frappe.get_doc({"doctype": "TNA Activity Group", "activity_group_name": name, "sequence": seq}).insert(ignore_permissions=True)
+			frappe.get_doc(
+				{"doctype": "TNA Activity Group", "activity_group_name": name, "sequence": seq}
+			).insert(ignore_permissions=True)
 
 	for cl in data.get("checklists", []):
 		if not frappe.db.exists("TNA Checklist Template", cl["name"]):
@@ -70,7 +72,9 @@ def load(preset):
 
 	category = data.get("category")
 	if category and not frappe.db.exists("TNA Template Category", category):
-		frappe.get_doc({"doctype": "TNA Template Category", "category_name": category}).insert(ignore_permissions=True)
+		frappe.get_doc({"doctype": "TNA Template Category", "category_name": category}).insert(
+			ignore_permissions=True
+		)
 
 	for act in data.get("activities", []):
 		if frappe.db.exists("TNA Activity", act["name"]):
@@ -93,10 +97,21 @@ def load(preset):
 		rows = []
 		for r in tpl["activities"]:
 			seq, activity, duration, preds, offset = (list(r) + [None] * 5)[:5]
-			row = {"sequence": seq, "activity": activity, "duration": duration, "predecessors": preds or "", "offset_days": offset or 0}
+			row = {
+				"sequence": seq,
+				"activity": activity,
+				"duration": duration,
+				"predecessors": preds or "",
+				"offset_days": offset or 0,
+			}
 			extra = tpl.get("per_qty", {}).get(str(seq))
 			if extra:
-				row.update(duration_basis="Per Quantity", qty_per_day=extra[0], min_duration=extra[1], max_duration=extra[2])
+				row.update(
+					duration_basis="Per Quantity",
+					qty_per_day=extra[0],
+					min_duration=extra[1],
+					max_duration=extra[2],
+				)
 			rows.append(row)
 		frappe.get_doc(
 			{

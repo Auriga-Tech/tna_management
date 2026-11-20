@@ -38,7 +38,11 @@ def notify(users, subject, message="", doctype=None, name=None):
 				}
 			).insert(ignore_permissions=True)
 	if settings.notify_by_email:
-		link = f'<p><a href="{get_url_to_form(doctype, name)}">{escape_html(name)}</a></p>' if doctype and name else ""
+		link = (
+			f'<p><a href="{get_url_to_form(doctype, name)}">{escape_html(name)}</a></p>'
+			if doctype and name
+			else ""
+		)
 		frappe.sendmail(
 			recipients=users,
 			subject=frappe.utils.strip_html(subject),
@@ -81,7 +85,9 @@ def plan_activated(plan_name):
 
 
 def plan_delayed(plan_name):
-	plan = frappe.db.get_value("TNA Plan", plan_name, ["plan_owner", "projected_end_date", "target_date"], as_dict=True)
+	plan = frappe.db.get_value(
+		"TNA Plan", plan_name, ["plan_owner", "projected_end_date", "target_date"], as_dict=True
+	)
 	notify(
 		[plan.plan_owner],
 		_("TNA Plan {0} is forecast to finish on {1}, after its target {2}").format(
@@ -118,10 +124,12 @@ def approval_requested(act):
 
 
 def approval_decided(act, approved, comments=None):
-	subject = (
-		_("Approved: {0} on {1}") if approved else _("Rejected: {0} on {1}")
-	).format(f"<b>{escape_html(act.activity)}</b>", escape_html(_title(act.tna_plan)))
-	notify([act.owner_user, act.backup_user], subject, escape_html(comments or ""), "TNA Plan Activity", act.name)
+	subject = (_("Approved: {0} on {1}") if approved else _("Rejected: {0} on {1}")).format(
+		f"<b>{escape_html(act.activity)}</b>", escape_html(_title(act.tna_plan))
+	)
+	notify(
+		[act.owner_user, act.backup_user], subject, escape_html(comments or ""), "TNA Plan Activity", act.name
+	)
 
 
 # ---------------------------------------------------------------- scheduled
@@ -179,7 +187,12 @@ def daily():
 		if days_left >= 0:
 			if days_left == remind_before or days_left == 0:
 				when = _("today") if days_left == 0 else _("in {0} days").format(days_left)
-				notify([a.owner_user], _("Due {0}: {1}").format(when, label), doctype="TNA Plan Activity", name=a.name)
+				notify(
+					[a.owner_user],
+					_("Due {0}: {1}").format(when, label),
+					doctype="TNA Plan Activity",
+					name=a.name,
+				)
 			continue
 
 		overdue = -days_left
@@ -192,7 +205,9 @@ def daily():
 				doctype="TNA Plan Activity",
 				name=a.name,
 			)
-			frappe.db.set_value("TNA Plan Activity", a.name, "last_reminder_on", today_, update_modified=False)
+			frappe.db.set_value(
+				"TNA Plan Activity", a.name, "last_reminder_on", today_, update_modified=False
+			)
 
 		level_index = cint(a.escalation_level)
 		for idx, level in enumerate(levels, start=1):
@@ -207,7 +222,12 @@ def daily():
 				a.name,
 			)
 			frappe.db.set_value("TNA Plan Activity", a.name, "escalation_level", idx, update_modified=False)
-			log(a.tna_plan, "Escalation", frappe.get_doc("TNA Plan Activity", a.name), remarks=", ".join(recipients) or _("no recipient"))
+			log(
+				a.tna_plan,
+				"Escalation",
+				frappe.get_doc("TNA Plan Activity", a.name),
+				remarks=", ".join(recipients) or _("no recipient"),
+			)
 	frappe.db.commit()
 
 
@@ -242,14 +262,26 @@ def send_digest():
 	week = add_days(today_, 7)
 	by_user = {}
 	for a in _open_activities({"owner_user": ["is", "set"]}):
-		bucket = "overdue" if getdate(a.planned_end) < today_ else "today" if getdate(a.planned_end) == today_ else "week" if getdate(a.planned_end) <= getdate(week) else None
+		bucket = (
+			"overdue"
+			if getdate(a.planned_end) < today_
+			else "today"
+			if getdate(a.planned_end) == today_
+			else "week"
+			if getdate(a.planned_end) <= getdate(week)
+			else None
+		)
 		if bucket:
 			by_user.setdefault(a.owner_user, {"overdue": [], "today": [], "week": []})[bucket].append(a)
 
 	settings = get_settings()
 	for user, buckets in by_user.items():
 		sections = []
-		for key, title in (("overdue", _("Overdue")), ("today", _("Due today")), ("week", _("Due in the next 7 days"))):
+		for key, title in (
+			("overdue", _("Overdue")),
+			("today", _("Due today")),
+			("week", _("Due in the next 7 days")),
+		):
 			rows = buckets[key]
 			if not rows:
 				continue
@@ -259,10 +291,18 @@ def send_digest():
 				for a in sorted(rows, key=lambda r: r.planned_end)
 			)
 			sections.append(f"<h4>{title} ({len(rows)})</h4><ul>{items}</ul>")
-		subject = _("Your TNA activities: {0} overdue, {1} due today").format(len(buckets["overdue"]), len(buckets["today"]))
+		subject = _("Your TNA activities: {0} overdue, {1} due today").format(
+			len(buckets["overdue"]), len(buckets["today"])
+		)
 		if settings.notify_by_email:
 			frappe.sendmail(recipients=[user], subject=subject, message="".join(sections), delayed=True)
 		if settings.notify_in_system:
 			frappe.get_doc(
-				{"doctype": "Notification Log", "for_user": user, "type": "Alert", "subject": subject, "email_content": "".join(sections)}
+				{
+					"doctype": "Notification Log",
+					"for_user": user,
+					"type": "Alert",
+					"subject": subject,
+					"email_content": "".join(sections),
+				}
 			).insert(ignore_permissions=True)

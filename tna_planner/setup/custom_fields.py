@@ -42,7 +42,15 @@ def _header_fields(item_level):
 def _row_fields():
 	return [
 		{"fieldname": "tna_section", "fieldtype": "Section Break", "label": "TNA", "collapsible": 1},
-		{"fieldname": "tna_plan", "fieldtype": "Link", "label": "TNA Plan", "options": "TNA Plan", "no_copy": 1, "print_hide": 1, "ignore_user_permissions": 1},
+		{
+			"fieldname": "tna_plan",
+			"fieldtype": "Link",
+			"label": "TNA Plan",
+			"options": "TNA Plan",
+			"no_copy": 1,
+			"print_hide": 1,
+			"ignore_user_permissions": 1,
+		},
 		{
 			"fieldname": "tna_plan_activity",
 			"fieldtype": "Link",
@@ -74,7 +82,9 @@ def sync(settings=None):
 		if not frappe.db.exists("DocType", row.linked_doctype):
 			continue
 		if row.enabled:
-			wanted.setdefault(row.linked_doctype, []).extend(_place(row.linked_doctype, _header_fields(row.item_level)))
+			wanted.setdefault(row.linked_doctype, []).extend(
+				_place(row.linked_doctype, _header_fields(row.item_level))
+			)
 			if row.item_level:
 				table = frappe.get_meta(row.linked_doctype).get_field(row.items_field or "items")
 				if table and table.options:

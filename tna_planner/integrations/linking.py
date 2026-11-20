@@ -22,7 +22,11 @@ from tna_planner.utils import DONE_STATES, OPEN_PLAN_STATES, doc_date, get_setti
 
 # (header field, line detail field) pairs ERPNext uses to point at a source line
 DETAIL_PAIRS = {
-	"Sales Order": (("sales_order", "sales_order_item"), ("against_sales_order", "so_detail"), ("sales_order", "so_detail")),
+	"Sales Order": (
+		("sales_order", "sales_order_item"),
+		("against_sales_order", "so_detail"),
+		("sales_order", "so_detail"),
+	),
 	"Purchase Order": (("purchase_order", "purchase_order_item"), ("purchase_order", "po_detail")),
 	"Work Order": (("work_order", None),),
 	"Material Request": (("material_request", "material_request_item"),),
@@ -75,8 +79,14 @@ def on_document_event(doc, method):
 	except Exception:
 		# TNA tracking must never stop the user's transaction
 		frappe.db.rollback(save_point="tna_linking")
-		frappe.log_error(title=_("TNA Planner: could not update activities from {0} {1}").format(doc.doctype, doc.name))
-		frappe.msgprint(_("TNA activities could not be updated from this document. The error is in the Error Log."), indicator="orange", alert=True)
+		frappe.log_error(
+			title=_("TNA Planner: could not update activities from {0} {1}").format(doc.doctype, doc.name)
+		)
+		frappe.msgprint(
+			_("TNA activities could not be updated from this document. The error is in the Error Log."),
+			indicator="orange",
+			alert=True,
+		)
 
 
 # --------------------------------------------------------------------------- matching
@@ -118,19 +128,61 @@ def source_refs(doc, row=None, depth=0):
 			if target:
 				target_row = None
 				if src.get("child_row_reference"):
-					target_row = next((r for t in target.meta.get_table_fields() for r in target.get(t.fieldname) if r.name == src.child_row_reference), None)
+					target_row = next(
+						(
+							r
+							for t in target.meta.get_table_fields()
+							for r in target.get(t.fieldname)
+							if r.name == src.child_row_reference
+						),
+						None,
+					)
 				refs |= source_refs(target, target_row, depth + 1)
 		if depth < 2:
 			for head, detail, dt, child_dt in CHAIN_FIELDS:
 				if not src.get(head) or src.doctype == dt:
 					continue
 				if detail and src.get(detail) and child_dt:
-					line = _get_values(child_dt, src.get(detail), ["name", "parent", "parenttype", "item_code", "sales_order", "sales_order_item", "against_sales_order", "so_detail", "material_request", "material_request_item", "work_order"])
+					line = _get_values(
+						child_dt,
+						src.get(detail),
+						[
+							"name",
+							"parent",
+							"parenttype",
+							"item_code",
+							"sales_order",
+							"sales_order_item",
+							"against_sales_order",
+							"so_detail",
+							"material_request",
+							"material_request_item",
+							"work_order",
+						],
+					)
 					if line:
 						line.doctype = child_dt
-						refs |= source_refs(frappe._dict(doctype=dt, **(_get_values(dt, src.get(head), ["name", "sales_order", "sales_order_item", "project"]) or {})), line, depth + 1)
+						refs |= source_refs(
+							frappe._dict(
+								doctype=dt,
+								**(
+									_get_values(
+										dt,
+										src.get(head),
+										["name", "sales_order", "sales_order_item", "project"],
+									)
+									or {}
+								),
+							),
+							line,
+							depth + 1,
+						)
 						continue
-				head_values = _get_values(dt, src.get(head), ["name", "sales_order", "sales_order_item", "project", "production_item"])
+				head_values = _get_values(
+					dt,
+					src.get(head),
+					["name", "sales_order", "sales_order_item", "project", "production_item"],
+				)
 				if head_values:
 					refs |= source_refs(frappe._dict(doctype=dt, **head_values), None, depth + 1)
 	return refs
@@ -168,7 +220,11 @@ def candidate_plans(doc, row, cfg, item_code):
 	for ref_dt, ref_name, ref_row in source_refs(doc, row):
 		found = frappe.get_all(
 			"TNA Plan",
-			filters={"reference_doctype": ref_dt, "reference_name": ref_name, "status": ["in", OPEN_PLAN_STATES]},
+			filters={
+				"reference_doctype": ref_dt,
+				"reference_name": ref_name,
+				"status": ["in", OPEN_PLAN_STATES],
+			},
 			fields=["name", "reference_row", "item_code", "variant_of", "item_group"],
 		)
 		for p in found:
@@ -190,7 +246,9 @@ def candidate_plans(doc, row, cfg, item_code):
 		item_filters = [["item_code", "=", item_code]]
 		if variant_of:
 			item_filters = [["item_code", "in", [item_code, variant_of]]]
-		for name in frappe.get_all("TNA Plan", filters=[["status", "in", OPEN_PLAN_STATES], *item_filters], pluck="name"):
+		for name in frappe.get_all(
+			"TNA Plan", filters=[["status", "in", OPEN_PLAN_STATES], *item_filters], pluck="name"
+		):
 			plans.add(name)
 		for name in frappe.get_all(
 			"TNA Plan",
@@ -204,7 +262,11 @@ def candidate_plans(doc, row, cfg, item_code):
 def condition_ok(expr, doc, row, item_code):
 	if not expr:
 		return True
-	item = frappe.get_cached_doc("Item", item_code).as_dict() if item_code and frappe.db.exists("Item", item_code) else frappe._dict()
+	item = (
+		frappe.get_cached_doc("Item", item_code).as_dict()
+		if item_code and frappe.db.exists("Item", item_code)
+		else frappe._dict()
+	)
 	try:
 		return bool(frappe.safe_eval(expr, None, {"doc": doc, "row": row or doc, "item": frappe._dict(item)}))
 	except Exception:
@@ -224,7 +286,11 @@ def link_document(doc, cfg):
 			activity_names |= set(
 				frappe.get_all(
 					"TNA Plan Activity",
-					filters={"tna_plan": ["in", list(plans)], "linked_doctype": doc.doctype, "completion_mode": "Linked Document"},
+					filters={
+						"tna_plan": ["in", list(plans)],
+						"linked_doctype": doc.doctype,
+						"completion_mode": "Linked Document",
+					},
 					pluck="name",
 				)
 			)
@@ -245,7 +311,16 @@ def link_document(doc, cfg):
 def _upsert_link(act, doc, row, cfg, item_code):
 	row_name = row.name if row else None
 	qty = flt((row or doc).get(cfg.qty_field or "qty"))
-	existing = next((d for d in act.linked_documents if d.linked_doctype == doc.doctype and d.linked_name == doc.name and (d.row_name or None) == row_name), None)
+	existing = next(
+		(
+			d
+			for d in act.linked_documents
+			if d.linked_doctype == doc.doctype
+			and d.linked_name == doc.name
+			and (d.row_name or None) == row_name
+		),
+		None,
+	)
 	values = {
 		"linked_doctype": doc.doctype,
 		"linked_name": doc.name,
@@ -271,7 +346,11 @@ def unlink_document(doc):
 	cfg = linked_config(doc.doctype)
 	for name in names:
 		act = frappe.get_doc("TNA Plan Activity", name)
-		act.linked_documents = [d for d in act.linked_documents if not (d.linked_doctype == doc.doctype and d.linked_name == doc.name)]
+		act.linked_documents = [
+			d
+			for d in act.linked_documents
+			if not (d.linked_doctype == doc.doctype and d.linked_name == doc.name)
+		]
 		recalculate(act, cfg, removed=doc)
 
 
@@ -279,7 +358,12 @@ def recalculate(act, cfg, removed=None):
 	"""Set status, dates and progress of an activity from its linked documents."""
 	trigger = cfg.trigger_event if cfg else "Submit"
 	docs = list(act.linked_documents)
-	qualifying = [d for d in docs if d.docstatus_label in ("Submitted", "Existing") or (trigger == "Save" and d.docstatus_label == "Draft")]
+	qualifying = [
+		d
+		for d in docs
+		if d.docstatus_label in ("Submitted", "Existing")
+		or (trigger == "Save" and d.docstatus_label == "Draft")
+	]
 	plan_qty = flt(frappe.db.get_value("TNA Plan", act.tna_plan, "qty"))
 	threshold = flt(act.qty_threshold) or flt(get_settings().default_qty_threshold) or 100
 
@@ -300,7 +384,11 @@ def recalculate(act, cfg, removed=None):
 		pass
 	elif complete:
 		act.status = "Completed"
-		act.actual_start = act.actual_start if act.actual_start and old_status == "Completed" else (dates[0] if dates else None)
+		act.actual_start = (
+			act.actual_start
+			if act.actual_start and old_status == "Completed"
+			else (dates[0] if dates else None)
+		)
 		act.actual_end = q_dates[-1] if q_dates else None
 		if act.actual_start and act.actual_end and getdate(act.actual_start) > getdate(act.actual_end):
 			act.actual_start = act.actual_end
@@ -327,7 +415,8 @@ def recalculate(act, cfg, removed=None):
 			act,
 			from_status=old_status,
 			to_status=act.status,
-			document_type=(removed or frappe._dict()).get("doctype") or (docs[-1].linked_doctype if docs else None),
+			document_type=(removed or frappe._dict()).get("doctype")
+			or (docs[-1].linked_doctype if docs else None),
 			document_name=(removed or frappe._dict()).get("name") or (docs[-1].linked_name if docs else None),
 		)
 
@@ -347,7 +436,11 @@ def get_open_activities(doctype, txt, searchfield, start, page_len, filters):
 		conditions["linked_doctype"] = filters.linked_doctype
 	or_filters = None
 	if txt:
-		or_filters = {"name": ["like", f"%{txt}%"], "activity": ["like", f"%{txt}%"], "tna_plan": ["like", f"%{txt}%"]}
+		or_filters = {
+			"name": ["like", f"%{txt}%"],
+			"activity": ["like", f"%{txt}%"],
+			"tna_plan": ["like", f"%{txt}%"],
+		}
 	rows = frappe.get_list(
 		"TNA Plan Activity",
 		filters=conditions,

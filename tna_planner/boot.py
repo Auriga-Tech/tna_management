@@ -14,7 +14,11 @@ def boot_session(bootinfo):
 		return
 	bootinfo.tna_planner = {
 		"reference_doctypes": {
-			r.reference_doctype: {"create_mode": r.create_mode, "granularity": r.granularity, "on_cancel": r.on_cancel}
+			r.reference_doctype: {
+				"create_mode": r.create_mode,
+				"granularity": r.granularity,
+				"on_cancel": r.on_cancel,
+			}
 			for r in settings.reference_doctypes
 			if r.enabled
 		},

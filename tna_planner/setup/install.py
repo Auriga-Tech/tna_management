@@ -81,7 +81,9 @@ def after_install():
 def create_roles():
 	for role in ROLES:
 		if not frappe.db.exists("Role", role):
-			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(ignore_permissions=True)
+			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(
+				ignore_permissions=True
+			)
 		else:
 			frappe.db.set_value("Role", role, "desk_access", 1)
 
@@ -89,14 +91,23 @@ def create_roles():
 def create_masters():
 	for name, seq, color in ACTIVITY_GROUPS:
 		if not frappe.db.exists("TNA Activity Group", name):
-			frappe.get_doc({"doctype": "TNA Activity Group", "activity_group_name": name, "sequence": seq, "color": color}).insert(
-				ignore_permissions=True
-			)
+			frappe.get_doc(
+				{
+					"doctype": "TNA Activity Group",
+					"activity_group_name": name,
+					"sequence": seq,
+					"color": color,
+				}
+			).insert(ignore_permissions=True)
 	for reason, category in DELAY_REASONS:
 		if not frappe.db.exists("TNA Delay Reason", reason):
-			frappe.get_doc({"doctype": "TNA Delay Reason", "reason": reason, "category": category}).insert(ignore_permissions=True)
+			frappe.get_doc({"doctype": "TNA Delay Reason", "reason": reason, "category": category}).insert(
+				ignore_permissions=True
+			)
 	if not frappe.db.exists("TNA Template Category", "General"):
-		frappe.get_doc({"doctype": "TNA Template Category", "category_name": "General"}).insert(ignore_permissions=True)
+		frappe.get_doc({"doctype": "TNA Template Category", "category_name": "General"}).insert(
+			ignore_permissions=True
+		)
 
 
 def create_settings():
@@ -107,7 +118,17 @@ def create_settings():
 	settings.default_company = frappe.defaults.get_global_default("company")
 	for row in REFERENCE_DEFAULTS:
 		settings.append("reference_doctypes", row)
-	for dt, enabled, trigger, item_level, items_field, item_field, qty_field, date_field, match_by_item in LINKED_DEFAULTS:
+	for (
+		dt,
+		enabled,
+		trigger,
+		item_level,
+		items_field,
+		item_field,
+		qty_field,
+		date_field,
+		match_by_item,
+	) in LINKED_DEFAULTS:
 		if not frappe.db.exists("DocType", dt):
 			continue
 		settings.append(

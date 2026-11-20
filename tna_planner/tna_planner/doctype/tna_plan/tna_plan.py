@@ -11,7 +11,21 @@ from tna_planner.utils import get_settings, is_manager, is_planner
 
 
 class TNAPlan(Document):
+	def before_insert(self):
+		self.company = (
+			self.company or get_settings().default_company or frappe.defaults.get_user_default("Company")
+		)
+		if self.tna_template:
+			plan_service.apply_template_defaults(self)
+
+	def after_insert(self):
+		if self.tna_template:
+			plan_service.build_new_plan(self)
+			plan_service.refresh_plan(self.name)
+
 	def validate(self):
+		if not self.tna_template:
+			frappe.throw(_("Choose a TNA Template."))
 		self.set_item_details()
 		self.set_title()
 		if self.start_date and self.target_date and getdate(self.target_date) < getdate(self.start_date):
@@ -25,7 +39,9 @@ class TNAPlan(Document):
 
 	def set_item_details(self):
 		if self.item_code:
-			item = frappe.get_cached_value("Item", self.item_code, ["variant_of", "item_group", "stock_uom"], as_dict=True)
+			item = frappe.get_cached_value(
+				"Item", self.item_code, ["variant_of", "item_group", "stock_uom"], as_dict=True
+			)
 			self.variant_of = item.variant_of
 			self.item_group = item.item_group
 			self.uom = self.uom or item.stock_uom
@@ -43,7 +59,15 @@ class TNAPlan(Document):
 			"status": ["!=", "Cancelled"],
 			"name": ["!=", self.name],
 		}
-		key = "reference_row" if self.reference_row else "item_code" if self.item_code else "item_group" if self.item_group else None
+		key = (
+			"reference_row"
+			if self.reference_row
+			else "item_code"
+			if self.item_code
+			else "item_group"
+			if self.item_group
+			else None
+		)
 		if key:
 			filters[key] = self.get(key)
 		else:
@@ -51,18 +75,32 @@ class TNAPlan(Document):
 			filters["item_code"] = ["is", "not set"]
 		existing = frappe.db.get_value("TNA Plan", filters, "name")
 		if existing:
-			frappe.throw(_("TNA Plan {0} already covers this {1} line.").format(existing, _(self.reference_doctype)), title=_("Duplicate Plan"))
+			frappe.throw(
+				_("TNA Plan {0} already covers this {1} line.").format(existing, _(self.reference_doctype)),
+				title=_("Duplicate Plan"),
+			)
 
 	def on_update(self):
 		prev = self.get_doc_before_save()
 		if not prev or self.status == "Draft":
-			if prev and (prev.target_date != self.target_date or prev.start_date != self.start_date or prev.scheduling_direction != self.scheduling_direction or prev.qty != self.qty):
+			if prev and (
+				prev.target_date != self.target_date
+				or prev.start_date != self.start_date
+				or prev.scheduling_direction != self.scheduling_direction
+				or prev.qty != self.qty
+			):
 				frappe.flags.tna_reschedule_draft = self.name
 			return
-		changed = [f for f in ("plan_owner", "target_date", "party", "item_code", "company") if prev.get(f) != self.get(f)]
+		changed = [
+			f
+			for f in ("plan_owner", "target_date", "party", "item_code", "company")
+			if prev.get(f) != self.get(f)
+		]
 		if changed:
 			for f in ("plan_owner", "target_date", "party", "item_code", "company"):
-				frappe.db.set_value("TNA Plan Activity", {"tna_plan": self.name}, f, self.get(f), update_modified=False)
+				frappe.db.set_value(
+					"TNA Plan Activity", {"tna_plan": self.name}, f, self.get(f), update_modified=False
+				)
 
 	def on_change(self):
 		if frappe.flags.get("tna_reschedule_draft") == self.name:
@@ -148,7 +186,12 @@ def activate(name):
 @frappe.whitelist()
 def replan(name, reason=None, use_forecast=0):
 	_plan(name)
-	plan_service.reschedule(name, reason=reason, revision_type="Forecast Applied" if int(use_forecast) else "Re-plan", use_forecast=bool(int(use_forecast)))
+	plan_service.reschedule(
+		name,
+		reason=reason,
+		revision_type="Forecast Applied" if int(use_forecast) else "Re-plan",
+		use_forecast=bool(int(use_forecast)),
+	)
 
 
 @frappe.whitelist()

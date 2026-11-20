@@ -42,7 +42,9 @@ def get_calendar(day_mode=None, holiday_list=None, company=None, warn=True) -> C
 	if not name:
 		if warn:
 			frappe.msgprint(
-				_("No Holiday List found in the plan, TNA Settings or the company, so every day counts as a working day."),
+				_(
+					"No Holiday List found in the plan, TNA Settings or the company, so every day counts as a working day."
+				),
 				indicator="orange",
 				alert=True,
 			)
@@ -61,7 +63,9 @@ def warn_uncovered(cal: Calendar, start, end):
 	from_date, to_date = covers
 	if getdate(start) < getdate(from_date) or getdate(end) > getdate(to_date):
 		frappe.msgprint(
-			_("Holiday List {0} covers {1} to {2}, but the plan runs {3} to {4}. Days outside it count as working days.").format(
+			_(
+				"Holiday List {0} covers {1} to {2}, but the plan runs {3} to {4}. Days outside it count as working days."
+			).format(
 				cal.holiday_list,
 				frappe.format(from_date, "Date"),
 				frappe.format(to_date, "Date"),
@@ -112,9 +116,14 @@ def past_start_check(plan, start):
 	if not start or getdate(start) >= getdate(today()):
 		return False
 	policy = get_settings().past_start_policy
-	message = _("The schedule needs to start on {0}, which is in the past.").format(frappe.format(start, "Date"))
+	message = _("The schedule needs to start on {0}, which is in the past.").format(
+		frappe.format(start, "Date")
+	)
 	if policy == "Block":
-		frappe.throw(message + " " + _("Choose a shorter template or a later target date."), title=_("Not Enough Lead Time"))
+		frappe.throw(
+			message + " " + _("Choose a shorter template or a later target date."),
+			title=_("Not Enough Lead Time"),
+		)
 	if policy == "Shift To Today":
 		return True
 	frappe.msgprint(message, indicator="orange", alert=True)

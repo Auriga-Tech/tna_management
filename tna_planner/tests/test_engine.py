@@ -74,7 +74,7 @@ class TestEngine(UnitTestCase):
 			topological_order([{"seq": 1, "preds": [Link(2)]}, {"seq": 2, "preds": [Link(1)]}])
 
 	def test_compress(self):
-		rows, result, ok = fit_to_target(acts(), Calendar(), date(2026, 1, 1), date(2026, 1, 5))
+		_rows, result, ok = fit_to_target(acts(), Calendar(), date(2026, 1, 1), date(2026, 1, 5))
 		self.assertTrue(ok)
 		self.assertLessEqual(result.end, date(2026, 1, 5))
 

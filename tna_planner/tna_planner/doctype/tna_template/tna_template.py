@@ -18,7 +18,9 @@ class TNATemplate(Document):
 		rows = engine_rows(self.activities)
 		try:
 			topological_order(rows)
-			self.lead_time = lead_time(rows, Calendar(count_start_day=bool(frappe.get_cached_doc("TNA Settings").count_start_day)))
+			self.lead_time = lead_time(
+				rows, Calendar(count_start_day=bool(frappe.get_cached_doc("TNA Settings").count_start_day))
+			)
 		except SchedulingError as e:
 			frappe.throw(str(e), title=_("Scheduling Error"))
 		self.activity_count = len(self.activities)
@@ -34,7 +36,11 @@ class TNATemplate(Document):
 			if row.sequence in seqs:
 				frappe.throw(_("Row {0}: sequence {1} is used twice.").format(row.idx, row.sequence))
 			if row.activity in acts:
-				frappe.throw(_("Row {0}: {1} appears twice. Each activity can be used once per template.").format(row.idx, row.activity))
+				frappe.throw(
+					_("Row {0}: {1} appears twice. Each activity can be used once per template.").format(
+						row.idx, row.activity
+					)
+				)
 			seqs.add(row.sequence)
 			acts.add(row.activity)
 			if cint(row.duration) < 0:
@@ -50,7 +56,10 @@ class TNATemplate(Document):
 		before = self.get_doc_before_save()
 		if not before:
 			return
-		sig = lambda doc: [tuple(r.get(f) for f in ("sequence", *SCHEDULING_FIELDS)) for r in doc.activities]
+
+		def sig(doc):
+			return [tuple(r.get(f) for f in ("sequence", *SCHEDULING_FIELDS)) for r in doc.activities]
+
 		if sig(before) != sig(self) and frappe.db.exists("TNA Plan", {"tna_template": self.name}):
 			self.version = cint(before.version) + 1
 
@@ -75,7 +84,13 @@ def preview(template, direction=None, start_date=None, target_date=None, qty=Non
 		if direction == "Backward":
 			if not target_date:
 				frappe.throw(_("Enter a target date for a backward schedule."))
-			result = schedule(rows, cal, "Backward", target_date=getdate(target_date), buffer_days=doc.buffer_days or settings.buffer_days)
+			result = schedule(
+				rows,
+				cal,
+				"Backward",
+				target_date=getdate(target_date),
+				buffer_days=doc.buffer_days or settings.buffer_days,
+			)
 		else:
 			result = schedule(rows, cal, "Forward", start_date=getdate(start_date or today()))
 	except SchedulingError as e:

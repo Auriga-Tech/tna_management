@@ -197,7 +197,9 @@ def topological_order(activities) -> list[int]:
 				ready.sort()
 	if len(order) != len(by_seq):
 		stuck = sorted(seq for seq, n in indegree.items() if n > 0)
-		raise SchedulingError(f"The dependencies form a loop between activities {', '.join(map(str, stuck))}.")
+		raise SchedulingError(
+			f"The dependencies form a loop between activities {', '.join(map(str, stuck))}."
+		)
 	return order
 
 
@@ -212,7 +214,9 @@ def _constraint_start(link: Link, pred: Slot, duration: int, cal: Calendar) -> d
 	return cal.start_for(cal.add(pred.start, link.lag), duration)
 
 
-def forward_pass(activities, base: date, cal: Calendar, floors: dict | None = None, fixed: dict | None = None):
+def forward_pass(
+	activities, base: date, cal: Calendar, floors: dict | None = None, fixed: dict | None = None
+):
 	"""Earliest dates for every activity.
 
 	floors: {seq: date} earliest allowed start (e.g. today, or the current planned start)
@@ -236,7 +240,7 @@ def forward_pass(activities, base: date, cal: Calendar, floors: dict | None = No
 			if pred is None:  # skipped/removed predecessor
 				continue
 			start = max(start, _constraint_start(link, pred, duration, cal))
-		if seq in floors and floors[seq]:
+		if floors.get(seq):
 			start = max(start, floors[seq])
 		start = cal.next_working(start)
 		slots[seq] = Slot(seq, start, cal.finish(start, duration))

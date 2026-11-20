@@ -49,10 +49,22 @@ def group_lines(doc, cfg):
 	for row in _lines(doc, cfg):
 		if row is None:
 			key = (doc.doctype, doc.name)
-			groups[key] = {"key": doc.name, "reference_row": None, "item_code": None, "qty": None, "row": None}
+			groups[key] = {
+				"key": doc.name,
+				"reference_row": None,
+				"item_code": None,
+				"qty": None,
+				"row": None,
+			}
 			continue
 		item_code = row.get(item_field) or row.get("item_code")
-		item = frappe.get_cached_value("Item", item_code, ["item_name", "variant_of", "item_group", "stock_uom"], as_dict=True) if item_code else frappe._dict()
+		item = (
+			frappe.get_cached_value(
+				"Item", item_code, ["item_name", "variant_of", "item_group", "stock_uom"], as_dict=True
+			)
+			if item_code
+			else frappe._dict()
+		)
 		qty = flt(row.get(cfg.qty_field or "qty"))
 		target = _target_for(doc, row, cfg)
 		if cfg.granularity == "Item Template":
@@ -69,7 +81,9 @@ def group_lines(doc, cfg):
 			g = groups[gkey] = {
 				"key": gkey,
 				**base,
-				"item_name": frappe.get_cached_value("Item", base["item_code"], "item_name") if base.get("item_code") else (base.get("item_group") or ""),
+				"item_name": frappe.get_cached_value("Item", base["item_code"], "item_name")
+				if base.get("item_code")
+				else (base.get("item_group") or ""),
 				"qty": 0,
 				"uom": row.get(cfg.uom_field or "uom") or item.stock_uom,
 				"target_date": target,
@@ -98,7 +112,8 @@ def _values(doc, cfg, group):
 		"party_reference": doc.get(cfg.party_reference_field) if cfg.party_reference_field else None,
 		"order_date": doc.get(cfg.start_date_field) if cfg.start_date_field else None,
 		"start_date": doc.get(cfg.start_date_field) if cfg.start_date_field else None,
-		"target_date": group.get("target_date") or (doc.get(cfg.target_date_field) if cfg.target_date_field else None),
+		"target_date": group.get("target_date")
+		or (doc.get(cfg.target_date_field) if cfg.target_date_field else None),
 		"department": doc.get("department"),
 	}
 
@@ -129,7 +144,9 @@ def get_plan_lines(reference_doctype, reference_name):
 		suggested = None
 		if not existing:
 			ctx = RuleContext(values, doc, g.get("row"))
-			suggested = match_template(ctx, reference_doctype, values["company"]) or default_template(reference_doctype, values["company"])
+			suggested = match_template(ctx, reference_doctype, values["company"]) or default_template(
+				reference_doctype, values["company"]
+			)
 		out.append(
 			{
 				"key": g["key"],
@@ -154,7 +171,12 @@ def create_plans(reference_doctype, reference_name, lines, activate=0):
 	"""Create one plan per selected line. lines: [{key, tna_template}]."""
 	frappe.has_permission("TNA Plan", "create", throw=True)
 	lines = frappe.parse_json(lines)
-	return _create(reference_doctype, reference_name, {str(l["key"]): l.get("tna_template") for l in lines if l.get("tna_template")}, int(activate))
+	return _create(
+		reference_doctype,
+		reference_name,
+		{str(l["key"]): l.get("tna_template") for l in lines if l.get("tna_template")},
+		int(activate),
+	)
 
 
 def _create(reference_doctype, reference_name, templates_by_key, activate, ignore_permissions=False):
@@ -173,7 +195,9 @@ def _create(reference_doctype, reference_name, templates_by_key, activate, ignor
 			continue
 		values = _values(doc, cfg, g)
 		values["tna_template"] = (templates_by_key or {}).get(key) or cfg.default_template
-		plan = plan_service.create_plan(values, doc, g.get("row"), activate=activate, ignore_permissions=ignore_permissions)
+		plan = plan_service.create_plan(
+			values, doc, g.get("row"), activate=activate, ignore_permissions=ignore_permissions
+		)
 		created.append(plan.name)
 	return {"created": created, "skipped": skipped}
 
@@ -183,7 +207,17 @@ def get_plans(reference_doctype, reference_name):
 	return frappe.get_list(
 		"TNA Plan",
 		filters={"reference_doctype": reference_doctype, "reference_name": reference_name},
-		fields=["name", "plan_title", "status", "health", "item_code", "tna_template", "target_date", "projected_end_date", "progress"],
+		fields=[
+			"name",
+			"plan_title",
+			"status",
+			"health",
+			"item_code",
+			"tna_template",
+			"target_date",
+			"projected_end_date",
+			"progress",
+		],
 		order_by="creation asc",
 	)
 
@@ -194,14 +228,20 @@ def cancel_plans(reference_doctype, reference_name, reason=None):
 	doc.check_permission("cancel" if doc.docstatus == 1 else "write")
 	names = _open_plans(reference_doctype, reference_name)
 	for name in names:
-		plan_service.cancel_plan(name, reason or _("{0} {1} is being cancelled").format(_(reference_doctype), reference_name))
+		plan_service.cancel_plan(
+			name, reason or _("{0} {1} is being cancelled").format(_(reference_doctype), reference_name)
+		)
 	return len(names)
 
 
 def _open_plans(reference_doctype, reference_name):
 	return frappe.get_all(
 		"TNA Plan",
-		filters={"reference_doctype": reference_doctype, "reference_name": reference_name, "status": ["not in", ("Cancelled", "Completed")]},
+		filters={
+			"reference_doctype": reference_doctype,
+			"reference_name": reference_name,
+			"status": ["not in", ("Cancelled", "Completed")],
+		},
 		pluck="name",
 	)
 
@@ -232,10 +272,17 @@ def _auto_create(doc):
 	try:
 		result = _create(doc.doctype, doc.name, None, activate=1, ignore_permissions=True)
 		if result["created"]:
-			frappe.msgprint(_("{0} TNA Plan(s) created.").format(len(result["created"])), alert=True, indicator="green")
+			frappe.msgprint(
+				_("{0} TNA Plan(s) created.").format(len(result["created"])), alert=True, indicator="green"
+			)
 	except Exception:
-		frappe.log_error(title=_("TNA Planner: could not create plans for {0} {1}").format(doc.doctype, doc.name))
-		frappe.msgprint(_("TNA Plans could not be created automatically. Create them from TNA › Create Plans."), indicator="orange")
+		frappe.log_error(
+			title=_("TNA Planner: could not create plans for {0} {1}").format(doc.doctype, doc.name)
+		)
+		frappe.msgprint(
+			_("TNA Plans could not be created automatically. Create them from TNA › Create Plans."),
+			indicator="orange",
+		)
 
 
 def _sync_changes(doc, cfg):
@@ -244,7 +291,11 @@ def _sync_changes(doc, cfg):
 		return
 	plans = frappe.get_all(
 		"TNA Plan",
-		filters={"reference_doctype": doc.doctype, "reference_name": doc.name, "status": ["not in", ("Cancelled", "Completed")]},
+		filters={
+			"reference_doctype": doc.doctype,
+			"reference_name": doc.name,
+			"status": ["not in", ("Cancelled", "Completed")],
+		},
 		fields=["name", "reference_row", "item_code", "item_group", "target_date", "qty"],
 	)
 	if not plans:
@@ -258,14 +309,18 @@ def _sync_changes(doc, cfg):
 				if (p.reference_row and g.get("reference_row") == p.reference_row)
 				or (not p.reference_row and p.item_code and g.get("item_code") == p.item_code)
 				or (not p.reference_row and not p.item_code and g.get("item_group") == p.item_group)
-				or g["reference_row"] is None and g.get("item_code") is None and g.get("item_group") is None
+				or (g["reference_row"] is None and g.get("item_code") is None and g.get("item_group") is None)
 			),
 			None,
 		)
 		if not g:
 			continue
 		target = g.get("target_date") or (doc.get(cfg.target_date_field) if cfg.target_date_field else None)
-		if cfg.on_target_date_change != "Ignore" and target and getdate(target) != getdate(p.target_date or "1900-01-01"):
+		if (
+			cfg.on_target_date_change != "Ignore"
+			and target
+			and getdate(target) != getdate(p.target_date or "1900-01-01")
+		):
 			plan_service.set_target_date(p.name, target, mode=cfg.on_target_date_change)
 		if cfg.on_qty_change != "Ignore" and g.get("qty") and flt(g["qty"]) != flt(p.qty):
 			plan_service.set_qty(p.name, g["qty"], replan=cfg.on_qty_change == "Update And Re-plan")

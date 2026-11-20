@@ -34,7 +34,9 @@ def assign(doc):
 
 
 def unassign(doc):
-	if not frappe.db.exists("ToDo", {"reference_type": DOCTYPE, "reference_name": doc.name, "status": "Open"}):
+	if not frappe.db.exists(
+		"ToDo", {"reference_type": DOCTYPE, "reference_name": doc.name, "status": "Open"}
+	):
 		return
 	assign_to.close_all_assignments(DOCTYPE, doc.name, ignore_permissions=True)
 	doc.db_set("assigned", 0, update_modified=False)
@@ -44,7 +46,12 @@ def reassign(doc, old_owner):
 	if old_owner:
 		todos = frappe.get_all(
 			"ToDo",
-			filters={"reference_type": DOCTYPE, "reference_name": doc.name, "allocated_to": old_owner, "status": "Open"},
+			filters={
+				"reference_type": DOCTYPE,
+				"reference_name": doc.name,
+				"allocated_to": old_owner,
+				"status": "Open",
+			},
 			pluck="name",
 		)
 		for todo in todos:
@@ -70,7 +77,12 @@ def is_ready(doc, statuses=None):
 		return True
 	if statuses is None:
 		statuses = dict(
-			frappe.get_all("TNA Plan Activity", filters={"tna_plan": doc.tna_plan}, fields=["sequence", "status"], as_list=True)
+			frappe.get_all(
+				"TNA Plan Activity",
+				filters={"tna_plan": doc.tna_plan},
+				fields=["sequence", "status"],
+				as_list=True,
+			)
 		)
 	return all(statuses.get(link.seq) in DONE_STATES or statuses.get(link.seq) is None for link in links)
 

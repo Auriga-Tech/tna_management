@@ -55,7 +55,11 @@ class RuleContext:
 			value = frappe.get_cached_value(doctype, name, target) if doctype and name else None
 		else:
 			value = self._local(fieldname)
-			if value is None and fieldname in ("customer_group", "territory") and self._local("party_type") == "Customer":
+			if (
+				value is None
+				and fieldname in ("customer_group", "territory")
+				and self._local("party_type") == "Customer"
+			):
 				value = frappe.get_cached_value("Customer", self._local("party"), fieldname)
 			if value is None and fieldname == "supplier_group" and self._local("party_type") == "Supplier":
 				value = frappe.get_cached_value("Supplier", self._local("party"), fieldname)
@@ -97,7 +101,17 @@ def match_template(ctx: RuleContext, reference_doctype=None, company=None):
 	rules = frappe.get_all(
 		"TNA Template Rule",
 		filters={"disabled": 0},
-		fields=["name", "tna_template", "priority", "reference_doctype", "company", "min_qty", "max_qty", "min_lead_days", "max_lead_days"],
+		fields=[
+			"name",
+			"tna_template",
+			"priority",
+			"reference_doctype",
+			"company",
+			"min_qty",
+			"max_qty",
+			"min_lead_days",
+			"max_lead_days",
+		],
 	)
 	qty = flt(ctx.get("qty"))
 	start, target = ctx.get("order_date") or ctx.get("start_date"), ctx.get("target_date")
@@ -108,9 +122,12 @@ def match_template(ctx: RuleContext, reference_doctype=None, company=None):
 			continue
 		if rule.company and company and rule.company != company:
 			continue
-		if rule.min_qty and qty < rule.min_qty or rule.max_qty and qty > rule.max_qty:
+		if (rule.min_qty and qty < rule.min_qty) or (rule.max_qty and qty > rule.max_qty):
 			continue
-		if lead is not None and (rule.min_lead_days and lead < rule.min_lead_days or rule.max_lead_days and lead > rule.max_lead_days):
+		if lead is not None and (
+			(rule.min_lead_days and lead < rule.min_lead_days)
+			or (rule.max_lead_days and lead > rule.max_lead_days)
+		):
 			continue
 		if frappe.db.get_value("TNA Template", rule.tna_template, "disabled"):
 			continue
@@ -136,7 +153,9 @@ def default_template(reference_doctype=None, company=None):
 
 def match_responsibility(ctx: RuleContext, company=None):
 	"""The best matching TNA Responsibility Rule name, or None."""
-	rules = frappe.get_all("TNA Responsibility Rule", filters={"disabled": 0}, fields=["name", "priority", "company"])
+	rules = frappe.get_all(
+		"TNA Responsibility Rule", filters={"disabled": 0}, fields=["name", "priority", "company"]
+	)
 	rules = [r for r in rules if not r.company or not company or r.company == company]
 	if not rules:
 		return None
