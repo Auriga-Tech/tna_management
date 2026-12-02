@@ -145,7 +145,7 @@ All masters are under **TNA Planner › Setup** and **Masters** in the workspace
 
 ### 5.1 TNA Activity Group
 
-A heading for activities, with a **Sequence** (used to order columns in reports) and a **Colour**. Seven groups are created at install: Order & Pre-production, Design & Sampling, Sourcing, Production, Quality, Packing & Logistics, Commercial.
+A heading for activities, with a **Sequence** (used to order columns in reports) and a **Colour**. Nine groups are created at install, in this order: Order & Planning, Design & Sampling, Sourcing, Material Receiving, Pre-Production, Production, Quality, Packing & Shipping, Commercial. Rename, add or disable groups to suit your process.
 
 ### 5.2 TNA Activity
 

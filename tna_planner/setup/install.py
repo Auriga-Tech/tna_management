@@ -8,14 +8,22 @@ import frappe
 ROLES = ("TNA Manager", "TNA Planner", "TNA Activity Owner", "TNA Viewer")
 
 ACTIVITY_GROUPS = (
-	("Order & Pre-production", 10, "#5e35b1"),
+	("Order & Planning", 10, "#5e35b1"),
 	("Design & Sampling", 20, "#8e24aa"),
 	("Sourcing", 30, "#1e88e5"),
-	("Production", 40, "#43a047"),
-	("Quality", 50, "#fb8c00"),
-	("Packing & Logistics", 60, "#6d4c41"),
-	("Commercial", 70, "#546e7a"),
+	("Material Receiving", 40, "#00897b"),
+	("Pre-Production", 50, "#c0ca33"),
+	("Production", 60, "#43a047"),
+	("Quality", 70, "#fb8c00"),
+	("Packing & Shipping", 80, "#6d4c41"),
+	("Commercial", 90, "#546e7a"),
 )
+
+# Default groups renamed after 1.0.0: old name -> new name.
+RENAMED_GROUPS = {
+	"Order & Pre-production": "Order & Planning",
+	"Packing & Logistics": "Packing & Shipping",
+}
 
 DELAY_REASONS = (
 	("Customer approval pending", "Customer"),

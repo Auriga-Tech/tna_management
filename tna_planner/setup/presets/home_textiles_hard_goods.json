@@ -4,7 +4,7 @@
  "description": "Home textiles (made-ups, rugs, cushions) and hard goods (furniture, d\u00e9cor, metal and wood craft): design and artwork approvals, material sourcing, making, finishing, drop test, packaging and container booking.",
  "activity_groups": [
   [
-   "Order & Pre-production",
+   "Order & Planning",
    10
   ],
   [
@@ -16,16 +16,28 @@
    30
   ],
   [
-   "Production",
+   "Material Receiving",
    40
   ],
   [
-   "Quality",
+   "Pre-Production",
    50
   ],
   [
-   "Packing & Logistics",
+   "Production",
    60
+  ],
+  [
+   "Quality",
+   70
+  ],
+  [
+   "Packing & Shipping",
+   80
+  ],
+  [
+   "Commercial",
+   90
   ]
  ],
  "checklists": [
@@ -49,7 +61,7 @@
  "activities": [
   {
    "name": "Order Confirmation",
-   "group": "Order & Pre-production",
+   "group": "Order & Planning",
    "duration": 2,
    "mode": "Manual",
    "milestone": 1,
@@ -59,7 +71,7 @@
   },
   {
    "name": "Bill of Materials",
-   "group": "Order & Pre-production",
+   "group": "Order & Planning",
    "duration": 2,
    "mode": "Linked Document",
    "linked_doctype": "BOM",
@@ -68,7 +80,7 @@
   },
   {
    "name": "Work Order Release",
-   "group": "Production",
+   "group": "Pre-Production",
    "duration": 1,
    "mode": "Linked Document",
    "linked_doctype": "Work Order",
@@ -86,7 +98,7 @@
   },
   {
    "name": "Dispatch",
-   "group": "Packing & Logistics",
+   "group": "Packing & Shipping",
    "duration": 1,
    "mode": "Linked Document",
    "linked_doctype": "Delivery Note",
@@ -126,7 +138,7 @@
   },
   {
    "name": "Yarn / Fabric In-house",
-   "group": "Sourcing",
+   "group": "Material Receiving",
    "duration": 15,
    "mode": "Linked Document",
    "linked_doctype": "Purchase Receipt",
@@ -142,7 +154,7 @@
   },
   {
    "name": "Raw Material In-house",
-   "group": "Sourcing",
+   "group": "Material Receiving",
    "duration": 15,
    "mode": "Linked Document",
    "linked_doctype": "Purchase Receipt",
@@ -151,14 +163,14 @@
   },
   {
    "name": "Packaging Artwork Approval",
-   "group": "Packing & Logistics",
+   "group": "Design & Sampling",
    "duration": 5,
    "mode": "Approval",
    "customer_visible": 1
   },
   {
    "name": "Packaging Material Purchase Order",
-   "group": "Packing & Logistics",
+   "group": "Sourcing",
    "duration": 3,
    "mode": "Linked Document",
    "linked_doctype": "Purchase Order",
@@ -166,7 +178,7 @@
   },
   {
    "name": "Packaging Material In-house",
-   "group": "Packing & Logistics",
+   "group": "Material Receiving",
    "duration": 10,
    "mode": "Linked Document",
    "linked_doctype": "Purchase Receipt",
@@ -207,13 +219,13 @@
   },
   {
    "name": "Packing",
-   "group": "Packing & Logistics",
+   "group": "Packing & Shipping",
    "duration": 4,
    "mode": "Manual"
   },
   {
    "name": "Container Booking",
-   "group": "Packing & Logistics",
+   "group": "Packing & Shipping",
    "duration": 2,
    "mode": "Checklist",
    "checklist": "Container Booking"

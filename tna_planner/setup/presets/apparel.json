@@ -4,7 +4,7 @@
  "description": "Export garment orders: lab dips, fit and PP samples, fabric and trims, cut-sew-finish, inspection and ex-factory. Two templates: new style (90 days) and repeat order (45 days).",
  "activity_groups": [
   [
-   "Order & Pre-production",
+   "Order & Planning",
    10
   ],
   [
@@ -16,16 +16,28 @@
    30
   ],
   [
-   "Production",
+   "Material Receiving",
    40
   ],
   [
-   "Quality",
+   "Pre-Production",
    50
   ],
   [
-   "Packing & Logistics",
+   "Production",
    60
+  ],
+  [
+   "Quality",
+   70
+  ],
+  [
+   "Packing & Shipping",
+   80
+  ],
+  [
+   "Commercial",
+   90
   ]
  ],
  "checklists": [
@@ -68,7 +80,7 @@
  "activities": [
   {
    "name": "Order Confirmation",
-   "group": "Order & Pre-production",
+   "group": "Order & Planning",
    "duration": 2,
    "mode": "Manual",
    "milestone": 1,
@@ -78,7 +90,7 @@
   },
   {
    "name": "Bill of Materials",
-   "group": "Order & Pre-production",
+   "group": "Order & Planning",
    "duration": 2,
    "mode": "Linked Document",
    "linked_doctype": "BOM",
@@ -87,7 +99,7 @@
   },
   {
    "name": "Work Order Release",
-   "group": "Production",
+   "group": "Pre-Production",
    "duration": 1,
    "mode": "Linked Document",
    "linked_doctype": "Work Order",
@@ -105,7 +117,7 @@
   },
   {
    "name": "Dispatch",
-   "group": "Packing & Logistics",
+   "group": "Packing & Shipping",
    "duration": 1,
    "mode": "Linked Document",
    "linked_doctype": "Delivery Note",
@@ -115,7 +127,7 @@
   },
   {
    "name": "Tech Pack Review",
-   "group": "Order & Pre-production",
+   "group": "Design & Sampling",
    "duration": 2,
    "mode": "Checklist",
    "checklist": "Tech Pack Review"
@@ -160,7 +172,7 @@
   },
   {
    "name": "Fabric In-house",
-   "group": "Sourcing",
+   "group": "Material Receiving",
    "duration": 20,
    "mode": "Linked Document",
    "linked_doctype": "Purchase Receipt",
@@ -169,7 +181,7 @@
   },
   {
    "name": "Trims In-house",
-   "group": "Sourcing",
+   "group": "Material Receiving",
    "duration": 15,
    "mode": "Linked Document",
    "linked_doctype": "Purchase Receipt",
@@ -184,7 +196,7 @@
   },
   {
    "name": "Pre-production Meeting",
-   "group": "Production",
+   "group": "Pre-Production",
    "duration": 1,
    "mode": "Checklist",
    "checklist": "Pre-production Meeting",
@@ -212,13 +224,13 @@
   },
   {
    "name": "Finishing & Packing",
-   "group": "Packing & Logistics",
+   "group": "Packing & Shipping",
    "duration": 5,
    "mode": "Manual"
   },
   {
    "name": "Shipping Documents",
-   "group": "Packing & Logistics",
+   "group": "Commercial",
    "duration": 2,
    "mode": "Manual",
    "mandatory": 0

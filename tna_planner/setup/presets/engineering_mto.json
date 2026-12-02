@@ -4,7 +4,7 @@
  "description": "Fabrication and machined parts to customer drawings: drawing approval, BOM release, material procurement, incoming inspection, machining and sub-contract processing, assembly, FAI and dispatch.",
  "activity_groups": [
   [
-   "Order & Pre-production",
+   "Order & Planning",
    10
   ],
   [
@@ -16,16 +16,28 @@
    30
   ],
   [
-   "Production",
+   "Material Receiving",
    40
   ],
   [
-   "Quality",
+   "Pre-Production",
    50
   ],
   [
-   "Packing & Logistics",
+   "Production",
    60
+  ],
+  [
+   "Quality",
+   70
+  ],
+  [
+   "Packing & Shipping",
+   80
+  ],
+  [
+   "Commercial",
+   90
   ]
  ],
  "checklists": [
@@ -42,7 +54,7 @@
  "activities": [
   {
    "name": "Order Confirmation",
-   "group": "Order & Pre-production",
+   "group": "Order & Planning",
    "duration": 2,
    "mode": "Manual",
    "milestone": 1,
@@ -52,7 +64,7 @@
   },
   {
    "name": "Bill of Materials",
-   "group": "Order & Pre-production",
+   "group": "Order & Planning",
    "duration": 2,
    "mode": "Linked Document",
    "linked_doctype": "BOM",
@@ -61,7 +73,7 @@
   },
   {
    "name": "Work Order Release",
-   "group": "Production",
+   "group": "Pre-Production",
    "duration": 1,
    "mode": "Linked Document",
    "linked_doctype": "Work Order",
@@ -79,7 +91,7 @@
   },
   {
    "name": "Dispatch",
-   "group": "Packing & Logistics",
+   "group": "Packing & Shipping",
    "duration": 1,
    "mode": "Linked Document",
    "linked_doctype": "Delivery Note",
@@ -104,7 +116,7 @@
   },
   {
    "name": "Material Request",
-   "group": "Sourcing",
+   "group": "Order & Planning",
    "duration": 1,
    "mode": "Linked Document",
    "linked_doctype": "Material Request"
@@ -119,7 +131,7 @@
   },
   {
    "name": "Raw Material In-house",
-   "group": "Sourcing",
+   "group": "Material Receiving",
    "duration": 15,
    "mode": "Linked Document",
    "linked_doctype": "Purchase Receipt",
@@ -156,7 +168,7 @@
   },
   {
    "name": "Dispatch Documentation",
-   "group": "Packing & Logistics",
+   "group": "Commercial",
    "duration": 1,
    "mode": "Checklist",
    "checklist": "Dispatch Documentation"
