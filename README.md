@@ -150,7 +150,7 @@ Any submittable doctype can be added as a plan source or as a document that prog
 ```bash
 # run the tests (needs a site with allow_tests enabled)
 bench --site test-site set-config allow_tests true
-bench --site test-site run-tests --app tna_planner
+bench --site test-site run-tests --app tna_planner --test-category all
 
 # lint and format
 pre-commit install

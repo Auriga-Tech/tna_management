@@ -7,7 +7,11 @@ frappe.listview_settings["TNA Plan"] = {
 		if (doc.health && ["Planned", "In Progress", "Completed"].includes(doc.status)) {
 			return [__(doc.health), tna_planner.indicator(doc.health), `health,=,${doc.health}`];
 		}
-		return [__(doc.status), tna_planner.status_indicator(doc.status), `status,=,${doc.status}`];
+		return [
+			__(doc.status),
+			tna_planner.status_indicator(doc.status),
+			`status,=,${doc.status}`,
+		];
 	},
 	formatters: {
 		progress(value) {

@@ -24,7 +24,9 @@ frappe.ui.form.on("TNA Plan", {
 		set_indicator(frm);
 		if (frm.is_new()) {
 			frm.fields_dict.schedule_html.$wrapper.html(
-				`<div class="text-muted small">${__("Save to generate the activities from the template.")}</div>`
+				`<div class="text-muted small">${__(
+					"Save to generate the activities from the template."
+				)}</div>`
 			);
 			return;
 		}
@@ -37,7 +39,10 @@ frappe.ui.form.on("TNA Plan", {
 				"orange"
 			);
 		} else if (frm.doc.status === "Draft") {
-			frm.set_intro(__("Review the schedule, then Activate to freeze the baseline and assign owners."), "blue");
+			frm.set_intro(
+				__("Review the schedule, then Activate to freeze the baseline and assign owners."),
+				"blue"
+			);
 		}
 		render_schedule(frm);
 	},
@@ -53,7 +58,12 @@ function set_indicator(frm) {
 
 function call(frm, method, args, message) {
 	return frappe
-		.call({ method: `${PLAN}.${method}`, args: { name: frm.doc.name, ...args }, freeze: true, freeze_message: message })
+		.call({
+			method: `${PLAN}.${method}`,
+			args: { name: frm.doc.name, ...args },
+			freeze: true,
+			freeze_message: message,
+		})
 		.then(() => frm.reload_doc());
 }
 
@@ -62,42 +72,83 @@ function add_buttons(frm) {
 	const can = frm.perm[0] && frm.perm[0].write;
 	if (!can) return;
 	if (s === "Draft") {
-		frm.add_custom_button(__("Activate"), () => call(frm, "activate", {}, __("Activating...")), null).addClass(
-			"btn-primary"
-		);
+		frm.add_custom_button(
+			__("Activate"),
+			() => call(frm, "activate", {}, __("Activating...")),
+			null
+		).addClass("btn-primary");
 	}
 	if (["Draft", "Planned", "In Progress"].includes(s)) {
 		frm.add_custom_button(__("Edit Schedule"), () => edit_schedule(frm), __("Re-plan"));
 		frm.add_custom_button(__("Change Target Date"), () => change_target(frm), __("Re-plan"));
 		frm.add_custom_button(__("Change Template"), () => change_template(frm), __("Re-plan"));
 		if (s !== "Draft") {
-			frm.add_custom_button(__("Apply Forecast"), () => ask_reason(frm, __("Apply Forecast"), (reason) =>
-				call(frm, "replan", { reason, use_forecast: 1 })
-			), __("Re-plan"));
-			frm.add_custom_button(__("Reschedule From Target"), () => ask_reason(frm, __("Reschedule"), (reason) =>
-				call(frm, "replan", { reason, use_forecast: 0 })
-			), __("Re-plan"));
+			frm.add_custom_button(
+				__("Apply Forecast"),
+				() =>
+					ask_reason(frm, __("Apply Forecast"), (reason) =>
+						call(frm, "replan", { reason, use_forecast: 1 })
+					),
+				__("Re-plan")
+			);
+			frm.add_custom_button(
+				__("Reschedule From Target"),
+				() =>
+					ask_reason(frm, __("Reschedule"), (reason) =>
+						call(frm, "replan", { reason, use_forecast: 0 })
+					),
+				__("Re-plan")
+			);
 		}
 	}
 	if (["Planned", "In Progress"].includes(s)) {
-		frm.add_custom_button(__("Put On Hold"), () => ask_reason(frm, __("Put On Hold"), (reason) =>
-			call(frm, "set_status", { action: "hold", reason })
-		), __("Status"));
+		frm.add_custom_button(
+			__("Put On Hold"),
+			() =>
+				ask_reason(frm, __("Put On Hold"), (reason) =>
+					call(frm, "set_status", { action: "hold", reason })
+				),
+			__("Status")
+		);
 	}
 	if (s === "On Hold") {
-		frm.add_custom_button(__("Resume"), () => call(frm, "set_status", { action: "resume" }), __("Status"));
+		frm.add_custom_button(
+			__("Resume"),
+			() => call(frm, "set_status", { action: "resume" }),
+			__("Status")
+		);
 	}
 	if (!["Cancelled", "Completed"].includes(s)) {
-		frm.add_custom_button(__("Cancel Plan"), () => ask_reason(frm, __("Cancel Plan"), (reason) =>
-			call(frm, "set_status", { action: "cancel", reason })
-		), __("Status"));
+		frm.add_custom_button(
+			__("Cancel Plan"),
+			() =>
+				ask_reason(frm, __("Cancel Plan"), (reason) =>
+					call(frm, "set_status", { action: "cancel", reason })
+				),
+			__("Status")
+		);
 	}
-	frm.add_custom_button(__("Activities"), () => frappe.set_route("List", "TNA Plan Activity", { tna_plan: frm.doc.name }), __("View"));
-	frm.add_custom_button(__("Activity Log"), () => frappe.set_route("List", "TNA Activity Log", { tna_plan: frm.doc.name }), __("View"));
-	frm.add_custom_button(__("Revisions"), () => frappe.set_route("List", "TNA Plan Revision", { tna_plan: frm.doc.name }), __("View"));
+	frm.add_custom_button(
+		__("Activities"),
+		() => frappe.set_route("List", "TNA Plan Activity", { tna_plan: frm.doc.name }),
+		__("View")
+	);
+	frm.add_custom_button(
+		__("Activity Log"),
+		() => frappe.set_route("List", "TNA Activity Log", { tna_plan: frm.doc.name }),
+		__("View")
+	);
+	frm.add_custom_button(
+		__("Revisions"),
+		() => frappe.set_route("List", "TNA Plan Revision", { tna_plan: frm.doc.name }),
+		__("View")
+	);
 	if (frm.doc.reference_doctype && frm.doc.reference_name) {
-		frm.add_custom_button(__(frm.doc.reference_doctype), () =>
-			frappe.set_route("Form", frm.doc.reference_doctype, frm.doc.reference_name), __("View"));
+		frm.add_custom_button(
+			__(frm.doc.reference_doctype),
+			() => frappe.set_route("Form", frm.doc.reference_doctype, frm.doc.reference_name),
+			__("View")
+		);
 	}
 }
 
@@ -114,8 +165,19 @@ function ask_reason(frm, title, fn) {
 function change_target(frm) {
 	frappe.prompt(
 		[
-			{ fieldname: "target_date", fieldtype: "Date", label: __("New Target Date"), reqd: 1, default: frm.doc.target_date },
-			{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: frm.doc.status !== "Draft" },
+			{
+				fieldname: "target_date",
+				fieldtype: "Date",
+				label: __("New Target Date"),
+				reqd: 1,
+				default: frm.doc.target_date,
+			},
+			{
+				fieldname: "reason",
+				fieldtype: "Small Text",
+				label: __("Reason"),
+				reqd: frm.doc.status !== "Draft",
+			},
 		],
 		(v) => call(frm, "set_target_date", v, __("Rescheduling...")),
 		__("Change Target Date"),
@@ -132,7 +194,9 @@ function change_template(frm) {
 				options: "TNA Template",
 				label: __("New Template"),
 				reqd: 1,
-				get_query: () => ({ filters: { disabled: 0, name: ["!=", frm.doc.tna_template] } }),
+				get_query: () => ({
+					filters: { disabled: 0, name: ["!=", frm.doc.tna_template] },
+				}),
 			},
 			{
 				fieldtype: "HTML",
@@ -140,7 +204,12 @@ function change_template(frm) {
 					"Activities in both templates keep their progress. Removed activities that have started are cancelled, not deleted."
 				)}</p>`,
 			},
-			{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: frm.doc.status !== "Draft" },
+			{
+				fieldname: "reason",
+				fieldtype: "Small Text",
+				label: __("Reason"),
+				reqd: frm.doc.status !== "Draft",
+			},
 		],
 		(v) => call(frm, "change_template", v, __("Rebuilding...")),
 		__("Change Template"),
@@ -150,7 +219,9 @@ function change_template(frm) {
 
 function edit_schedule(frm) {
 	frappe.call(`${PLAN}.get_schedule`, { name: frm.doc.name }).then(({ message }) => {
-		const rows = message.activities.filter((a) => !["Skipped", "Cancelled"].includes(a.status));
+		const rows = message.activities.filter(
+			(a) => !["Skipped", "Cancelled"].includes(a.status)
+		);
 		const d = new frappe.ui.Dialog({
 			title: __("Edit Schedule"),
 			size: "extra-large",
@@ -170,12 +241,51 @@ function edit_schedule(frm) {
 					data: rows.map((a) => ({ ...a })),
 					fields: [
 						{ fieldname: "name", fieldtype: "Data", hidden: 1 },
-						{ fieldname: "sequence", fieldtype: "Int", label: __("Seq"), in_list_view: 1, read_only: 1, columns: 1 },
-						{ fieldname: "activity", fieldtype: "Data", label: __("Activity"), in_list_view: 1, read_only: 1, columns: 3 },
-						{ fieldname: "duration", fieldtype: "Int", label: __("Days"), in_list_view: 1, columns: 1 },
-						{ fieldname: "predecessors", fieldtype: "Data", label: __("Predecessors"), in_list_view: 1, columns: 2 },
-						{ fieldname: "offset_days", fieldtype: "Int", label: __("Offset"), in_list_view: 1, columns: 1 },
-						{ fieldname: "owner_user", fieldtype: "Link", options: "User", label: __("Owner"), in_list_view: 1, columns: 2 },
+						{
+							fieldname: "sequence",
+							fieldtype: "Int",
+							label: __("Seq"),
+							in_list_view: 1,
+							read_only: 1,
+							columns: 1,
+						},
+						{
+							fieldname: "activity",
+							fieldtype: "Data",
+							label: __("Activity"),
+							in_list_view: 1,
+							read_only: 1,
+							columns: 3,
+						},
+						{
+							fieldname: "duration",
+							fieldtype: "Int",
+							label: __("Days"),
+							in_list_view: 1,
+							columns: 1,
+						},
+						{
+							fieldname: "predecessors",
+							fieldtype: "Data",
+							label: __("Predecessors"),
+							in_list_view: 1,
+							columns: 2,
+						},
+						{
+							fieldname: "offset_days",
+							fieldtype: "Int",
+							label: __("Offset"),
+							in_list_view: 1,
+							columns: 1,
+						},
+						{
+							fieldname: "owner_user",
+							fieldtype: "Link",
+							options: "User",
+							label: __("Owner"),
+							in_list_view: 1,
+							columns: 2,
+						},
 					],
 				},
 				{
@@ -246,13 +356,28 @@ function summary(frm, colors) {
 	const cards = [
 		[__("Target"), short(d.target_date) || "—", ""],
 		[__("Planned End"), short(d.planned_end_date) || "—", ""],
-		[__("Projected End"), short(d.projected_end_date) || "—", d.projected_end_date && d.target_date && d.projected_end_date > d.target_date ? colors["Delayed"] : ""],
-		[__("Slack"), d.target_date ? `${slack > 0 ? "+" : ""}${slack} ${__("days")}` : "—", slack < 0 ? colors["Delayed"] : ""],
+		[
+			__("Projected End"),
+			short(d.projected_end_date) || "—",
+			d.projected_end_date && d.target_date && d.projected_end_date > d.target_date
+				? colors["Delayed"]
+				: "",
+		],
+		[
+			__("Slack"),
+			d.target_date ? `${slack > 0 ? "+" : ""}${slack} ${__("days")}` : "—",
+			slack < 0 ? colors["Delayed"] : "",
+		],
 		[__("Progress"), `${Math.round(d.progress || 0)}%`, ""],
 		[__("Done"), `${d.completed_count || 0} / ${d.activity_count || 0}`, ""],
 	];
 	return `<div class="tna-summary">${cards
-		.map(([l, v, c]) => `<div><div class="text-muted small">${l}</div><div class="tna-summary-value" ${c ? `style="color:${c}"` : ""}>${v}</div></div>`)
+		.map(
+			([l, v, c]) =>
+				`<div><div class="text-muted small">${l}</div><div class="tna-summary-value" ${
+					c ? `style="color:${c}"` : ""
+				}>${v}</div></div>`
+		)
 		.join("")}</div>`;
 }
 
@@ -262,16 +387,27 @@ function render_schedule(frm) {
 		frm.tna_schedule = message;
 		const colors = message.colors;
 		const legend = ["On Track", "At Risk", "Delayed", ""]
-			.map((h) => `<span><i style="background:${colors[h]}"></i>${h ? __(h) : __("Not Due")}</span>`)
+			.map(
+				(h) =>
+					`<span><i style="background:${colors[h]}"></i>${
+						h ? __(h) : __("Not Due")
+					}</span>`
+			)
 			.join("");
 		$wrap.html(`
 			<div class="tna-schedule">
 				${summary(frm, colors)}
 				<div class="tna-toolbar">
-					<div class="tna-legend">${legend}<span><span class="tna-critical">●</span> ${__("Critical path")}</span><span>◆ ${__("Milestone")}</span></div>
+					<div class="tna-legend">${legend}<span><span class="tna-critical">●</span> ${__(
+			"Critical path"
+		)}</span><span>◆ ${__("Milestone")}</span></div>
 					<div class="btn-group btn-group-sm">
-						<button class="btn btn-default btn-xs ${frm.tna_view === "table" ? "active" : ""}" data-view="table">${__("Table")}</button>
-						<button class="btn btn-default btn-xs ${frm.tna_view === "gantt" ? "active" : ""}" data-view="gantt">${__("Gantt")}</button>
+						<button class="btn btn-default btn-xs ${
+							frm.tna_view === "table" ? "active" : ""
+						}" data-view="table">${__("Table")}</button>
+						<button class="btn btn-default btn-xs ${
+							frm.tna_view === "gantt" ? "active" : ""
+						}" data-view="gantt">${__("Gantt")}</button>
 					</div>
 				</div>
 				<div class="tna-body"></div>
@@ -299,35 +435,64 @@ function render_table(frm, $body, acts) {
 			const overdue = open && a.planned_end && a.planned_end < today;
 			const slips = open && a.forecast_end && a.forecast_end > a.planned_end;
 			const owner = a.owner_user ? frappe.user.full_name(a.owner_user) : "";
-			return `<tr class="tna-row ${a.status === "Skipped" || a.status === "Cancelled" ? "text-muted" : ""}" data-name="${a.name}">
+			return `<tr class="tna-row ${
+				a.status === "Skipped" || a.status === "Cancelled" ? "text-muted" : ""
+			}" data-name="${a.name}">
 				<td class="tna-health" style="--tna-chip:${color}">${a.sequence}</td>
 				<td class="tna-activity"><div class="tna-activity-name">${frappe.utils.escape_html(a.activity)}${
-					a.is_critical_path ? ` <span class="tna-critical" title="${__("Critical path")}">●</span>` : ""
-				}${a.is_milestone ? ` <span class="text-muted" title="${__("Milestone")}">◆</span>` : ""}</div>
+				a.is_critical_path
+					? ` <span class="tna-critical" title="${__("Critical path")}">●</span>`
+					: ""
+			}${
+				a.is_milestone
+					? ` <span class="text-muted" title="${__("Milestone")}">◆</span>`
+					: ""
+			}</div>
 					<div class="text-muted small">${frappe.utils.escape_html(owner)}</div></td>
 				<td class="${overdue ? "tna-date-late" : ""}">${span(a.planned_start, a.planned_end)}</td>
-				<td>${a.actual_start ? span(a.actual_start, a.actual_end || "") + (a.actual_end ? "" : " – …") : `<span class="text-muted">—</span>`}</td>
-				<td class="${slips ? "tna-date-late" : "text-muted"}">${open && a.forecast_end ? short(a.forecast_end) : ""}</td>
-				<td>${tna_planner.chip(a.health || a.status, a.health)}${
-					a.health && a.status !== "Completed" ? `<div class="small text-muted">${__(a.status)}${a.progress && open ? ` · ${Math.round(a.progress)}%` : ""}</div>` : ""
+				<td>${
+					a.actual_start
+						? span(a.actual_start, a.actual_end || "") + (a.actual_end ? "" : " – …")
+						: `<span class="text-muted">—</span>`
 				}</td>
-				<td class="text-right">${a.delay_days ? `<span class="tna-date-late">+${a.delay_days}d</span>` : ""}</td>
+				<td class="${slips ? "tna-date-late" : "text-muted"}">${
+				open && a.forecast_end ? short(a.forecast_end) : ""
+			}</td>
+				<td>${tna_planner.chip(a.health || a.status, a.health)}${
+				a.health && a.status !== "Completed"
+					? `<div class="small text-muted">${__(a.status)}${
+							a.progress && open ? ` · ${Math.round(a.progress)}%` : ""
+					  }</div>`
+					: ""
+			}</td>
+				<td class="text-right">${
+					a.delay_days ? `<span class="tna-date-late">+${a.delay_days}d</span>` : ""
+				}</td>
 				<td class="text-right tna-actions"></td>
 			</tr>`;
 		})
 		.join("");
 	$body.html(`<div class="tna-table-wrap"><table class="table">
 		<thead><tr><th>#</th><th>${__("Activity")}</th><th>${__("Planned")}</th><th>${__("Actual")}</th>
-		<th>${__("Forecast End")}</th><th>${__("Health")}</th><th class="text-right">${__("Delay")}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`);
+		<th>${__("Forecast End")}</th><th>${__("Health")}</th><th class="text-right">${__(
+		"Delay"
+	)}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`);
 
 	const live = ["Planned", "In Progress"].includes(frm.doc.status);
 	$body.find("tr.tna-row").each((_, tr) => {
 		const a = acts.find((x) => x.name === tr.dataset.name);
-		const actions = live ? tna_planner.next_actions(a.status, a.completion_mode).filter((s) => s !== "On Hold") : [];
+		const actions = live
+			? tna_planner.next_actions(a.status, a.completion_mode).filter((s) => s !== "On Hold")
+			: [];
 		if (actions.length) {
-			const label = (s) => ({ "In Progress": __("Start"), Completed: __("Complete"), Skipped: __("Skip") })[s] || __(s);
+			const label = (s) =>
+				({ "In Progress": __("Start"), Completed: __("Complete"), Skipped: __("Skip") }[
+					s
+				] || __(s));
 			const $btn = $(`<div class="dropdown">
-				<button class="btn btn-xs btn-default dropdown-toggle" data-toggle="dropdown">${__("Update")}</button>
+				<button class="btn btn-xs btn-default dropdown-toggle" data-toggle="dropdown">${__(
+					"Update"
+				)}</button>
 				<div class="dropdown-menu dropdown-menu-right">${actions
 					.map((s) => `<a class="dropdown-item" data-status="${s}">${label(s)}</a>`)
 					.join("")}</div></div>`);
@@ -348,10 +513,13 @@ function render_table(frm, $body, acts) {
 
 function render_gantt(frm, $body, acts) {
 	const tasks = acts
-		.filter((a) => a.planned_start && a.planned_end && !["Skipped", "Cancelled"].includes(a.status))
+		.filter(
+			(a) => a.planned_start && a.planned_end && !["Skipped", "Cancelled"].includes(a.status)
+		)
 		.map((a) => {
 			const done = a.status === "Completed";
-			const start = done && a.actual_start ? a.actual_start : a.forecast_start || a.planned_start;
+			const start =
+				done && a.actual_start ? a.actual_start : a.forecast_start || a.planned_start;
 			const end = done && a.actual_end ? a.actual_end : a.forecast_end || a.planned_end;
 			const deps = (a.predecessors || "")
 				.split(/[,;]/)
@@ -367,7 +535,9 @@ function render_gantt(frm, $body, acts) {
 				end,
 				progress: done ? 100 : a.progress || 0,
 				dependencies: deps.join(","),
-				custom_class: `tna-${(a.health || "").replace(/ /g, "-")} ${done ? "tna-done" : ""}`,
+				custom_class: `tna-${(a.health || "").replace(/ /g, "-")} ${
+					done ? "tna-done" : ""
+				}`,
 				_a: a,
 			};
 		});
@@ -396,8 +566,14 @@ function render_gantt(frm, $body, acts) {
 						[
 							`${__("Planned")}: ${fmt(a.planned_start)} – ${fmt(a.planned_end)}`,
 							a.baseline_end ? `${__("Baseline end")}: ${fmt(a.baseline_end)}` : "",
-							a.actual_start ? `${__("Actual")}: ${fmt(a.actual_start)} – ${fmt(a.actual_end) || "…"}` : "",
-							a.forecast_end && a.status !== "Completed" ? `${__("Forecast end")}: ${fmt(a.forecast_end)}` : "",
+							a.actual_start
+								? `${__("Actual")}: ${fmt(a.actual_start)} – ${
+										fmt(a.actual_end) || "…"
+								  }`
+								: "",
+							a.forecast_end && a.status !== "Completed"
+								? `${__("Forecast end")}: ${fmt(a.forecast_end)}`
+								: "",
 							`${__(a.status)}${a.health ? " · " + __(a.health) : ""}`,
 						]
 							.filter(Boolean)
@@ -406,9 +582,17 @@ function render_gantt(frm, $body, acts) {
 				},
 				custom_popup_html: (task) => {
 					const a = task._a;
-					return `<div class="details-container p-2"><b>${frappe.utils.escape_html(a.activity)}</b><br>
+					return `<div class="details-container p-2"><b>${frappe.utils.escape_html(
+						a.activity
+					)}</b><br>
 						${__("Planned")}: ${fmt(a.planned_start)} – ${fmt(a.planned_end)}<br>
-						${a.actual_start ? `${__("Actual")}: ${fmt(a.actual_start)} – ${fmt(a.actual_end) || "…"}<br>` : ""}
+						${
+							a.actual_start
+								? `${__("Actual")}: ${fmt(a.actual_start)} – ${
+										fmt(a.actual_end) || "…"
+								  }<br>`
+								: ""
+						}
 						${__(a.status)}${a.health ? " · " + __(a.health) : ""}</div>`;
 				},
 				on_click: (task) => frappe.set_route("Form", "TNA Plan Activity", task.id),

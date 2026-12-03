@@ -5,8 +5,13 @@ frappe.listview_settings["TNA Plan Activity"] = {
 	add_fields: ["status", "health", "planned_end", "plan_status", "completion_mode", "activity"],
 	hide_name_column: true,
 	get_indicator(doc) {
-		if (doc.health) return [__(doc.health), tna_planner.indicator(doc.health), `health,=,${doc.health}`];
-		return [__(doc.status), tna_planner.status_indicator(doc.status), `status,=,${doc.status}`];
+		if (doc.health)
+			return [__(doc.health), tna_planner.indicator(doc.health), `health,=,${doc.health}`];
+		return [
+			__(doc.status),
+			tna_planner.status_indicator(doc.status),
+			`status,=,${doc.status}`,
+		];
 	},
 	onload(listview) {
 		listview.page.add_inner_button(__("My Activities"), () => {
@@ -26,7 +31,11 @@ frappe.listview_settings["TNA Plan Activity"] = {
 				]);
 			});
 		});
-		listview.page.add_actions_menu_item(__("Update Status"), () => bulk_update(listview), false);
+		listview.page.add_actions_menu_item(
+			__("Update Status"),
+			() => bulk_update(listview),
+			false
+		);
 	},
 };
 
@@ -39,9 +48,27 @@ function bulk_update(listview) {
 	const d = new frappe.ui.Dialog({
 		title: __("Update {0} Activities", [names.length]),
 		fields: [
-			{ fieldname: "status", fieldtype: "Select", label: __("Status"), reqd: 1, options: ["In Progress", "Completed", "Skipped", "On Hold"] },
-			{ fieldname: "actual_date", fieldtype: "Date", label: __("Date"), default: frappe.datetime.get_today(), depends_on: "eval:['In Progress','Completed'].includes(doc.status)" },
-			{ fieldname: "delay_reason", fieldtype: "Link", options: "TNA Delay Reason", label: __("Delay Reason (for late ones)"), depends_on: "eval:doc.status=='Completed'" },
+			{
+				fieldname: "status",
+				fieldtype: "Select",
+				label: __("Status"),
+				reqd: 1,
+				options: ["In Progress", "Completed", "Skipped", "On Hold"],
+			},
+			{
+				fieldname: "actual_date",
+				fieldtype: "Date",
+				label: __("Date"),
+				default: frappe.datetime.get_today(),
+				depends_on: "eval:['In Progress','Completed'].includes(doc.status)",
+			},
+			{
+				fieldname: "delay_reason",
+				fieldtype: "Link",
+				options: "TNA Delay Reason",
+				label: __("Delay Reason (for late ones)"),
+				depends_on: "eval:doc.status=='Completed'",
+			},
 			{ fieldname: "remarks", fieldtype: "Small Text", label: __("Remarks") },
 		],
 		primary_action_label: __("Update"),
@@ -57,12 +84,22 @@ function bulk_update(listview) {
 					listview.refresh();
 					if (message.failed.length) {
 						frappe.msgprint({
-							title: __("{0} updated, {1} not updated", [message.done.length, message.failed.length]),
-							message: message.failed.map((f) => `<b>${f.name}</b>: ${frappe.utils.escape_html(f.error)}`).join("<br>"),
+							title: __("{0} updated, {1} not updated", [
+								message.done.length,
+								message.failed.length,
+							]),
+							message: message.failed
+								.map(
+									(f) => `<b>${f.name}</b>: ${frappe.utils.escape_html(f.error)}`
+								)
+								.join("<br>"),
 							indicator: "orange",
 						});
 					} else {
-						frappe.show_alert({ message: __("{0} updated", [message.done.length]), indicator: "green" });
+						frappe.show_alert({
+							message: __("{0} updated", [message.done.length]),
+							indicator: "green",
+						});
 					}
 				});
 		},

@@ -4,13 +4,36 @@ on:
   push:
     branches:
       - main
+      - version-16
   pull_request:
 
 concurrency:
-  group: main-tna_planner-${{ github.event.number }}
+  group: ci-tna_planner-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    name: Lint
+    steps:
+      - name: Clone
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Run pre-commit
+        run: |
+          pip install pre-commit
+          pre-commit run --all-files --show-diff-on-failure
+
   tests:
     runs-on: ubuntu-latest
     strategy:
@@ -85,6 +108,6 @@ jobs:
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
-          bench --site test_site run-tests --app tna_planner
+          bench --site test_site run-tests --app tna_planner --test-category all
         env:
           TYPE: server

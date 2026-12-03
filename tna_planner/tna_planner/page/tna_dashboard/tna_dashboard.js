@@ -60,11 +60,35 @@ class TNADashboard {
 				options: ["Active", "Open (with On Hold)", "Completed", "All Activated"],
 				default: "Active",
 			}),
-			company: add({ fieldname: "company", fieldtype: "Link", options: "Company", label: __("Company") }),
-			party: add({ fieldname: "party", fieldtype: "Link", options: "Customer", label: __("Customer") }),
-			tna_template: add({ fieldname: "tna_template", fieldtype: "Link", options: "TNA Template", label: __("Template") }),
-			plan_owner: add({ fieldname: "plan_owner", fieldtype: "Link", options: "User", label: __("Plan Owner") }),
-			from_date: add({ fieldname: "from_date", fieldtype: "Date", label: __("Target From") }),
+			company: add({
+				fieldname: "company",
+				fieldtype: "Link",
+				options: "Company",
+				label: __("Company"),
+			}),
+			party: add({
+				fieldname: "party",
+				fieldtype: "Link",
+				options: "Customer",
+				label: __("Customer"),
+			}),
+			tna_template: add({
+				fieldname: "tna_template",
+				fieldtype: "Link",
+				options: "TNA Template",
+				label: __("Template"),
+			}),
+			plan_owner: add({
+				fieldname: "plan_owner",
+				fieldtype: "Link",
+				options: "User",
+				label: __("Plan Owner"),
+			}),
+			from_date: add({
+				fieldname: "from_date",
+				fieldtype: "Date",
+				label: __("Target From"),
+			}),
 			to_date: add({ fieldname: "to_date", fieldtype: "Date", label: __("Target To") }),
 		};
 		this.fields.scope.set_input("Active");
@@ -105,10 +129,14 @@ class TNADashboard {
 		return id ? this.data.user_names[id] || id : __("Unassigned");
 	}
 	doc_link(doctype, name) {
-		return name ? `<a href="${frappe.utils.get_form_link(doctype, name)}">${this.esc(name)}</a>` : "";
+		return name
+			? `<a href="${frappe.utils.get_form_link(doctype, name)}">${this.esc(name)}</a>`
+			: "";
 	}
 	badge(label) {
-		return `<span class="td-badge"><span class="td-dot" style="background:${TD_COLOR[label] || "var(--td-grey)"}"></span>${this.esc(__(label))}</span>`;
+		return `<span class="td-badge"><span class="td-dot" style="background:${
+			TD_COLOR[label] || "var(--td-grey)"
+		}"></span>${this.esc(__(label))}</span>`;
 	}
 	group_by(rows, key) {
 		const out = new Map();
@@ -128,7 +156,9 @@ class TNADashboard {
 		return id;
 	}
 	figure(title, kind, rows, text) {
-		return `<button class="td-link" data-drill="${this.drill(title, kind, rows)}">${text ?? this.num(rows.length)}</button>`;
+		return `<button class="td-link" data-drill="${this.drill(title, kind, rows)}">${
+			text ?? this.num(rows.length)
+		}</button>`;
 	}
 
 	// ------------------------------------------------------------------ columns
@@ -137,11 +167,28 @@ class TNADashboard {
 			html: (r) => this.doc_link(doctype, r[field]),
 			value: (r) => r[field] || "",
 		});
-		const text = (field) => ({ html: (r) => this.esc(r[field]), value: (r) => r[field] || "" });
-		const date = (field) => ({ html: (r) => this.date(r[field]), value: (r) => r[field] || "" });
-		const count = (field) => ({ num: true, total: true, html: (r) => this.num(r[field]), value: (r) => r[field] || 0 });
-		const badge = (field) => ({ html: (r) => this.badge(r[field] || "Not Set"), value: (r) => r[field] || "Not Set" });
-		const owner = (field) => ({ html: (r) => this.esc(this.user(r[field])), value: (r) => this.user(r[field]) });
+		const text = (field) => ({
+			html: (r) => this.esc(r[field]),
+			value: (r) => r[field] || "",
+		});
+		const date = (field) => ({
+			html: (r) => this.date(r[field]),
+			value: (r) => r[field] || "",
+		});
+		const count = (field) => ({
+			num: true,
+			total: true,
+			html: (r) => this.num(r[field]),
+			value: (r) => r[field] || 0,
+		});
+		const badge = (field) => ({
+			html: (r) => this.badge(r[field] || "Not Set"),
+			value: (r) => r[field] || "Not Set",
+		});
+		const owner = (field) => ({
+			html: (r) => this.esc(this.user(r[field])),
+			value: (r) => this.user(r[field]),
+		});
 		if (kind === "plans") {
 			return [
 				{ label: __("Plan"), ...link("TNA Plan", "name") },
@@ -151,15 +198,27 @@ class TNADashboard {
 					value: (r) => r.reference_name || "",
 				},
 				{ label: __("Customer"), ...text("party") },
-				{ label: __("Item"), html: (r) => this.esc(r.item_name || r.item_code), value: (r) => r.item_name || r.item_code || "" },
+				{
+					label: __("Item"),
+					html: (r) => this.esc(r.item_name || r.item_code),
+					value: (r) => r.item_name || r.item_code || "",
+				},
 				{ label: __("Qty"), ...count("qty") },
 				{ label: __("Target Date"), ...date("target_date") },
 				{ label: __("Projected End"), ...date("projected_end_date") },
-				{ label: __("Slip (Days)"), num: true, html: (r) => this.num(r.slip_days), value: (r) => r.slip_days },
+				{
+					label: __("Slip (Days)"),
+					num: true,
+					html: (r) => this.num(r.slip_days),
+					value: (r) => r.slip_days,
+				},
 				{
 					label: __("Progress"),
 					html: (r) =>
-						`<span class="td-progress"><span style="width:${Math.min(100, r.progress || 0)}%"></span></span>${Math.round(r.progress || 0)}%`,
+						`<span class="td-progress"><span style="width:${Math.min(
+							100,
+							r.progress || 0
+						)}%"></span></span>${Math.round(r.progress || 0)}%`,
 					value: (r) => Math.round(r.progress || 0),
 				},
 				{ label: __("Health"), ...badge("health") },
@@ -173,7 +232,12 @@ class TNADashboard {
 				total: true,
 				html: (r) => this.figure(`${r.customer}: ${label}`, rows_kind, r[field]),
 				value: (r) => r[field].length,
-				all: (rows) => this.figure(`${__("All customers")}: ${label}`, rows_kind, rows.flatMap((r) => r[field])),
+				all: (rows) =>
+					this.figure(
+						`${__("All customers")}: ${label}`,
+						rows_kind,
+						rows.flatMap((r) => r[field])
+					),
 			});
 			return [
 				{ label: __("Customer"), ...text("customer") },
@@ -188,7 +252,11 @@ class TNADashboard {
 		return [
 			{
 				label: __("Activity"),
-				html: (r) => `<a href="${frappe.utils.get_form_link("TNA Plan Activity", r.name)}">${this.esc(r.activity)}</a>`,
+				html: (r) =>
+					`<a href="${frappe.utils.get_form_link(
+						"TNA Plan Activity",
+						r.name
+					)}">${this.esc(r.activity)}</a>`,
 				value: (r) => r.activity,
 			},
 			{ label: __("Plan"), ...link("TNA Plan", "tna_plan") },
@@ -204,17 +272,27 @@ class TNADashboard {
 	}
 
 	table(kind, rows) {
-		if (!rows.length) return `<div class="td-empty">${__("Nothing to show for these filters.")}</div>`;
+		if (!rows.length)
+			return `<div class="td-empty">${__("Nothing to show for these filters.")}</div>`;
 		const columns = this.columns(kind);
-		const head = columns.map((c) => `<th class="${c.num ? "td-num" : ""}">${c.label}</th>`).join("");
+		const head = columns
+			.map((c) => `<th class="${c.num ? "td-num" : ""}">${c.label}</th>`)
+			.join("");
 		const body = rows
-			.map((r) => `<tr>${columns.map((c) => `<td class="${c.num ? "td-num" : ""}">${c.html(r)}</td>`).join("")}</tr>`)
+			.map(
+				(r) =>
+					`<tr>${columns
+						.map((c) => `<td class="${c.num ? "td-num" : ""}">${c.html(r)}</td>`)
+						.join("")}</tr>`
+			)
 			.join("");
 		const foot = columns
 			.map((c, i) => {
 				if (i === 0) return `<td>${__("Total")} (${this.num(rows.length)})</td>`;
 				if (!c.total) return "<td></td>";
-				const value = c.all ? c.all(rows) : this.num(rows.reduce((t, r) => t + c.value(r), 0));
+				const value = c.all
+					? c.all(rows)
+					: this.num(rows.reduce((t, r) => t + c.value(r), 0));
 				return `<td class="td-num">${value}</td>`;
 			})
 			.join("");
@@ -224,7 +302,11 @@ class TNADashboard {
 	panel(title, subtitle, body, { wide, kind, rows } = {}) {
 		const exporter =
 			rows && rows.length
-				? `<button class="btn btn-xs btn-default" data-export="${this.drill(title, kind, rows)}">${__("Export Excel")}</button>`
+				? `<button class="btn btn-xs btn-default" data-export="${this.drill(
+						title,
+						kind,
+						rows
+				  )}">${__("Export Excel")}</button>`
 				: "";
 		return `<section class="td-panel ${wide ? "td-wide" : ""}">
 			<div class="td-panel-head"><div><h3 class="td-title">${title}</h3><div class="td-sub">${subtitle}</div></div>${exporter}</div>
@@ -245,54 +327,171 @@ class TNADashboard {
 		const progress = plans.length ? this.sum(plans, "progress") / plans.length : 0;
 
 		const kpi = (label, value, sub, accent, ink, kind, rows) =>
-			`<button class="td-kpi" style="--accent:${accent};--accent-ink:${ink}" data-drill="${this.drill(label, kind, rows)}">
+			`<button class="td-kpi" style="--accent:${accent};--accent-ink:${ink}" data-drill="${this.drill(
+				label,
+				kind,
+				rows
+			)}">
 				<div class="td-kpi-label">${label}</div><div class="td-kpi-value">${value}</div><div class="td-kpi-sub">${sub}</div>
 			</button>`;
 
 		const kpis = [
-			kpi(__("Plans"), this.num(plans.length), __("{0} pieces", [this.num(this.sum(plans, "qty"))]), "var(--td-blue)", "#1d5ba6", "plans", plans),
-			kpi(__("Plans On Track"), this.num(health("On Track").length), __("health: on track"), "var(--td-green)", "#087a08", "plans", health("On Track")),
-			kpi(__("Plans At Risk"), this.num(health("At Risk").length), __("forecast or start slipping"), "var(--td-amber)", "#8f6200", "plans", health("At Risk")),
-			kpi(__("Plans Delayed"), this.num(health("Delayed").length), __("past a planned date"), "var(--td-red)", "#a92a2a", "plans", health("Delayed")),
-			kpi(__("Overdue Activities"), this.num(overdue.length), __("open, planned end before today"), "var(--td-orange)", "#a8461f", "activities", overdue),
-			kpi(__("Due In {0} Days", [this.data.due_soon_days]), this.num(due.length), __("open, planned end from today"), "var(--td-violet)", "#4a3aa7", "activities", due),
-			kpi(__("Completed On Time"), measured.length ? `${Math.round((on_time.length / measured.length) * 100)}%` : "–", __("{0} of {1} completed activities", [this.num(on_time.length), this.num(measured.length)]), "var(--td-aqua)", "#0f7752", "activities", measured),
-			kpi(__("Average Progress"), `${Math.round(progress)}%`, __("{0} of {1} activities completed", [this.num(completed.length), this.num(activities.length)]), "var(--td-blue)", "#1d5ba6", "plans", plans),
+			kpi(
+				__("Plans"),
+				this.num(plans.length),
+				__("{0} pieces", [this.num(this.sum(plans, "qty"))]),
+				"var(--td-blue)",
+				"#1d5ba6",
+				"plans",
+				plans
+			),
+			kpi(
+				__("Plans On Track"),
+				this.num(health("On Track").length),
+				__("health: on track"),
+				"var(--td-green)",
+				"#087a08",
+				"plans",
+				health("On Track")
+			),
+			kpi(
+				__("Plans At Risk"),
+				this.num(health("At Risk").length),
+				__("forecast or start slipping"),
+				"var(--td-amber)",
+				"#8f6200",
+				"plans",
+				health("At Risk")
+			),
+			kpi(
+				__("Plans Delayed"),
+				this.num(health("Delayed").length),
+				__("past a planned date"),
+				"var(--td-red)",
+				"#a92a2a",
+				"plans",
+				health("Delayed")
+			),
+			kpi(
+				__("Overdue Activities"),
+				this.num(overdue.length),
+				__("open, planned end before today"),
+				"var(--td-orange)",
+				"#a8461f",
+				"activities",
+				overdue
+			),
+			kpi(
+				__("Due In {0} Days", [this.data.due_soon_days]),
+				this.num(due.length),
+				__("open, planned end from today"),
+				"var(--td-violet)",
+				"#4a3aa7",
+				"activities",
+				due
+			),
+			kpi(
+				__("Completed On Time"),
+				measured.length ? `${Math.round((on_time.length / measured.length) * 100)}%` : "–",
+				__("{0} of {1} completed activities", [
+					this.num(on_time.length),
+					this.num(measured.length),
+				]),
+				"var(--td-aqua)",
+				"#0f7752",
+				"activities",
+				measured
+			),
+			kpi(
+				__("Average Progress"),
+				`${Math.round(progress)}%`,
+				__("{0} of {1} activities completed", [
+					this.num(completed.length),
+					this.num(activities.length),
+				]),
+				"var(--td-blue)",
+				"#1d5ba6",
+				"plans",
+				plans
+			),
 		].join("");
 
-		const customers = [...this.group_by(plans, (p) => p.party || __("Unspecified"))].map(([customer, rows]) => {
-			const names = new Set(rows.map((p) => p.name));
-			return {
-				customer,
-				plans: rows,
-				qty: this.sum(rows, "qty"),
-				on_track: rows.filter((p) => p.health === "On Track"),
-				at_risk: rows.filter((p) => p.health === "At Risk"),
-				delayed: rows.filter((p) => p.health === "Delayed"),
-				overdue: overdue.filter((a) => names.has(a.tna_plan)),
-			};
-		});
+		const customers = [...this.group_by(plans, (p) => p.party || __("Unspecified"))].map(
+			([customer, rows]) => {
+				const names = new Set(rows.map((p) => p.name));
+				return {
+					customer,
+					plans: rows,
+					qty: this.sum(rows, "qty"),
+					on_track: rows.filter((p) => p.health === "On Track"),
+					at_risk: rows.filter((p) => p.health === "At Risk"),
+					delayed: rows.filter((p) => p.health === "Delayed"),
+					overdue: overdue.filter((a) => names.has(a.tna_plan)),
+				};
+			}
+		);
 
-		const note = __("As of {0}. Date filters use the plan's Target Date. Overdue and due-soon count Planned and In Progress plans. Click any figure to see the records behind it.", [this.date(this.data.as_of)]);
+		const note = __(
+			"As of {0}. Date filters use the plan's Target Date. Overdue and due-soon count Planned and In Progress plans. Click any figure to see the records behind it.",
+			[this.date(this.data.as_of)]
+		);
 
 		this.$root.html(`
 			<div class="td-note">${note}</div>
 			<div class="td-kpis">${kpis}</div>
 			<div class="td-grid">
-				${this.panel(__("Plan Health"), __("Plans by current health"), this.donut(plans), { kind: "plans", rows: plans })}
-				${this.panel(__("Deliveries By Month"), __("Plans by Target Date month, split by health"), this.month_chart(plans), { kind: "plans", rows: plans })}
-				${this.panel(__("Activities By Group"), __("Every activity of these plans, except skipped and cancelled"), this.group_chart(activities), { kind: "activities", rows: activities })}
-				${this.panel(__("Overdue By Owner"), __("Open activities past their planned end"), this.owner_chart(overdue), { kind: "activities", rows: overdue })}
-				${this.panel(__("Customer Summary"), __("Plans and delays per customer"), this.table("customers", customers), { wide: true, kind: "customers", rows: customers })}
-				${this.panel(__("Plans"), __("Sorted by Target Date"), this.table("plans", plans), { wide: true, kind: "plans", rows: plans })}
-				${this.panel(__("Overdue Activities"), __("Oldest planned end first"), this.table("activities", overdue), { wide: true, kind: "activities", rows: overdue })}
-				${this.panel(__("Due In {0} Days", [this.data.due_soon_days]), __("Planned end from today"), this.table("activities", due), { wide: true, kind: "activities", rows: due })}
+				${this.panel(__("Plan Health"), __("Plans by current health"), this.donut(plans), {
+					kind: "plans",
+					rows: plans,
+				})}
+				${this.panel(
+					__("Deliveries By Month"),
+					__("Plans by Target Date month, split by health"),
+					this.month_chart(plans),
+					{ kind: "plans", rows: plans }
+				)}
+				${this.panel(
+					__("Activities By Group"),
+					__("Every activity of these plans, except skipped and cancelled"),
+					this.group_chart(activities),
+					{ kind: "activities", rows: activities }
+				)}
+				${this.panel(
+					__("Overdue By Owner"),
+					__("Open activities past their planned end"),
+					this.owner_chart(overdue),
+					{ kind: "activities", rows: overdue }
+				)}
+				${this.panel(
+					__("Customer Summary"),
+					__("Plans and delays per customer"),
+					this.table("customers", customers),
+					{ wide: true, kind: "customers", rows: customers }
+				)}
+				${this.panel(__("Plans"), __("Sorted by Target Date"), this.table("plans", plans), {
+					wide: true,
+					kind: "plans",
+					rows: plans,
+				})}
+				${this.panel(
+					__("Overdue Activities"),
+					__("Oldest planned end first"),
+					this.table("activities", overdue),
+					{ wide: true, kind: "activities", rows: overdue }
+				)}
+				${this.panel(
+					__("Due In {0} Days", [this.data.due_soon_days]),
+					__("Planned end from today"),
+					this.table("activities", due),
+					{ wide: true, kind: "activities", rows: due }
+				)}
 			</div>
 		`);
 	}
 
 	donut(plans) {
-		if (!plans.length) return `<div class="td-empty">${__("No plans for these filters.")}</div>`;
+		if (!plans.length)
+			return `<div class="td-empty">${__("No plans for these filters.")}</div>`;
 		const parts = TD_HEALTH.map(([name, color]) => ({
 			name,
 			color,
@@ -303,23 +502,50 @@ class TNADashboard {
 		const arcs = parts
 			.map((part) => {
 				// a single full ring cannot be drawn as one arc
-				const sweep = Math.min((part.rows.length / plans.length) * Math.PI * 2, Math.PI * 2 - 0.001);
+				const sweep = Math.min(
+					(part.rows.length / plans.length) * Math.PI * 2,
+					Math.PI * 2 - 0.001
+				);
 				const start = angle;
 				const end = (angle += sweep);
 				const large = sweep > Math.PI ? 1 : 0;
-				const d = `M ${point(72, start)} A 72 72 0 ${large} 1 ${point(72, end)} L ${point(48, end)} A 48 48 0 ${large} 0 ${point(48, start)} Z`;
-				return `<path d="${d}" fill="${part.color}" stroke="#fff" stroke-width="2" data-drill="${this.drill(__(part.name), "plans", part.rows)}"><title>${this.esc(__(part.name))}: ${part.rows.length}</title></path>`;
+				const d = `M ${point(72, start)} A 72 72 0 ${large} 1 ${point(72, end)} L ${point(
+					48,
+					end
+				)} A 48 48 0 ${large} 0 ${point(48, start)} Z`;
+				return `<path d="${d}" fill="${
+					part.color
+				}" stroke="#fff" stroke-width="2" data-drill="${this.drill(
+					__(part.name),
+					"plans",
+					part.rows
+				)}"><title>${this.esc(__(part.name))}: ${part.rows.length}</title></path>`;
 			})
 			.join("");
 		const legend = parts
-			.map((p) => `<div><span>${this.badge(p.name)}</span>${this.figure(__(p.name), "plans", p.rows)}</div>`)
+			.map(
+				(p) =>
+					`<div><span>${this.badge(p.name)}</span>${this.figure(
+						__(p.name),
+						"plans",
+						p.rows
+					)}</div>`
+			)
 			.join("");
 		return `<div class="td-donut">
-			<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="${__("Plan health")}">${arcs}
-				<text x="80" y="82" text-anchor="middle" font-size="26" font-weight="700" fill="var(--td-ink)">${plans.length}</text>
-				<text x="80" y="99" text-anchor="middle" font-size="11" fill="var(--td-muted)">${__("plans")}</text>
+			<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="${__(
+				"Plan health"
+			)}">${arcs}
+				<text x="80" y="82" text-anchor="middle" font-size="26" font-weight="700" fill="var(--td-ink)">${
+					plans.length
+				}</text>
+				<text x="80" y="99" text-anchor="middle" font-size="11" fill="var(--td-muted)">${__(
+					"plans"
+				)}</text>
 			</svg>
-			<div class="td-donut-legend">${legend}<div class="td-total"><span>${__("Total")}</span>${this.figure(__("All plans"), "plans", plans)}</div></div>
+			<div class="td-donut-legend">${legend}<div class="td-total"><span>${__(
+			"Total"
+		)}</span>${this.figure(__("All plans"), "plans", plans)}</div></div>
 		</div>`;
 	}
 
@@ -332,10 +558,24 @@ class TNADashboard {
 						const part = rows.filter(test);
 						if (!part.length) return "";
 						const title = `${label}: ${__(name)}`;
-						return `<button class="td-seg" style="width:${(part.length / max) * 100}%;background:${color}" title="${this.esc(title)} (${part.length})" aria-label="${this.esc(title)} ${part.length}" data-drill="${this.drill(title, kind, part)}"></button>`;
+						return `<button class="td-seg" style="width:${
+							(part.length / max) * 100
+						}%;background:${color}" title="${this.esc(title)} (${
+							part.length
+						})" aria-label="${this.esc(title)} ${
+							part.length
+						}" data-drill="${this.drill(title, kind, part)}"></button>`;
 					})
 					.join("");
-				return `<div class="td-bar-row"><div class="td-bar-label" title="${this.esc(label)}">${this.esc(label)}</div><div class="td-bar">${segments}</div><div class="td-bar-total">${this.figure(label, kind, rows)}</div></div>`;
+				return `<div class="td-bar-row"><div class="td-bar-label" title="${this.esc(
+					label
+				)}">${this.esc(
+					label
+				)}</div><div class="td-bar">${segments}</div><div class="td-bar-total">${this.figure(
+					label,
+					kind,
+					rows
+				)}</div></div>`;
 			})
 			.join("");
 	}
@@ -345,7 +585,8 @@ class TNADashboard {
 	}
 
 	group_chart(activities) {
-		if (!activities.length) return `<div class="td-empty">${__("No activities for these filters.")}</div>`;
+		if (!activities.length)
+			return `<div class="td-empty">${__("No activities for these filters.")}</div>`;
 		const by_group = this.group_by(activities, (a) => a.activity_group || __("Unassigned"));
 		const order = [...this.data.groups, __("Unassigned")];
 		const groups = [...by_group].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
@@ -353,24 +594,41 @@ class TNADashboard {
 		return (
 			this.bars(groups, series, "activities") +
 			this.legend(TD_BUCKETS) +
-			`<div class="td-sub">${__("Total")}: ${this.figure(__("All activities"), "activities", activities)}</div>`
+			`<div class="td-sub">${__("Total")}: ${this.figure(
+				__("All activities"),
+				"activities",
+				activities
+			)}</div>`
 		);
 	}
 
 	owner_chart(overdue) {
 		if (!overdue.length) return `<div class="td-empty">${__("No overdue activities.")}</div>`;
-		const groups = [...this.group_by(overdue, (a) => this.user(a.owner_user))].sort((a, b) => b[1].length - a[1].length);
+		const groups = [...this.group_by(overdue, (a) => this.user(a.owner_user))].sort(
+			(a, b) => b[1].length - a[1].length
+		);
 		return (
-			`<div style="max-height:260px;overflow:auto">${this.bars(groups, [["Overdue", "var(--td-red)", () => true]], "activities")}</div>` +
-			`<div class="td-sub">${__("Total")}: ${this.figure(__("Overdue activities"), "activities", overdue)}</div>`
+			`<div style="max-height:260px;overflow:auto">${this.bars(
+				groups,
+				[["Overdue", "var(--td-red)", () => true]],
+				"activities"
+			)}</div>` +
+			`<div class="td-sub">${__("Total")}: ${this.figure(
+				__("Overdue activities"),
+				"activities",
+				overdue
+			)}</div>`
 		);
 	}
 
 	month_chart(plans) {
-		if (!plans.length) return `<div class="td-empty">${__("No plans for these filters.")}</div>`;
+		if (!plans.length)
+			return `<div class="td-empty">${__("No plans for these filters.")}</div>`;
 		const months = [...this.group_by(plans, (p) => (p.target_date || "").slice(0, 7))].sort();
 		const max = Math.max(...months.map(([, rows]) => rows.length));
-		const used = TD_HEALTH.filter(([name]) => plans.some((p) => (p.health || "Not Set") === name));
+		const used = TD_HEALTH.filter(([name]) =>
+			plans.some((p) => (p.health || "Not Set") === name)
+		);
 		const columns = months
 			.map(([month, rows]) => {
 				const label = month ? moment(`${month}-01`).format("MMM YY") : __("No Date");
@@ -378,13 +636,33 @@ class TNADashboard {
 					.map(([name, color]) => {
 						const part = rows.filter((p) => (p.health || "Not Set") === name);
 						if (!part.length) return "";
-						return `<button class="td-seg" style="height:${(part.length / max) * 120}px;background:${color}" title="${label}: ${this.esc(__(name))} (${part.length})" aria-label="${label} ${this.esc(__(name))} ${part.length}" data-drill="${this.drill(`${label}: ${__(name)}`, "plans", part)}"></button>`;
+						return `<button class="td-seg" style="height:${
+							(part.length / max) * 120
+						}px;background:${color}" title="${label}: ${this.esc(__(name))} (${
+							part.length
+						})" aria-label="${label} ${this.esc(__(name))} ${
+							part.length
+						}" data-drill="${this.drill(
+							`${label}: ${__(name)}`,
+							"plans",
+							part
+						)}"></button>`;
 					})
 					.join("");
-				return `<div class="td-col"><div class="td-col-value">${this.figure(label, "plans", rows)}</div><div class="td-col-stack">${segments}</div><div class="td-col-label">${label}</div></div>`;
+				return `<div class="td-col"><div class="td-col-value">${this.figure(
+					label,
+					"plans",
+					rows
+				)}</div><div class="td-col-stack">${segments}</div><div class="td-col-label">${label}</div></div>`;
 			})
 			.join("");
-		return `<div class="td-columns">${columns}</div>${this.legend(used)}<div class="td-sub">${__("Total")}: ${this.figure(__("All plans"), "plans", plans)}</div>`;
+		return `<div class="td-columns">${columns}</div>${this.legend(
+			used
+		)}<div class="td-sub">${__("Total")}: ${this.figure(
+			__("All plans"),
+			"plans",
+			plans
+		)}</div>`;
 	}
 
 	// ------------------------------------------------------------------ drill and export
@@ -398,7 +676,13 @@ class TNADashboard {
 				<div class="td-panel-head">
 					<h3 class="td-title">${this.esc(drill.title)}</h3>
 					<div class="td-drawer-actions">
-						${drill.rows.length ? `<button class="btn btn-xs btn-default" data-export="${id}">${__("Export Excel")}</button>` : ""}
+						${
+							drill.rows.length
+								? `<button class="btn btn-xs btn-default" data-export="${id}">${__(
+										"Export Excel"
+								  )}</button>`
+								: ""
+						}
 						<button class="btn btn-xs btn-default" data-close>${__("Close")}</button>
 					</div>
 				</div>
@@ -414,10 +698,13 @@ class TNADashboard {
 	export(drill) {
 		if (!drill) return;
 		const columns = this.columns(drill.kind);
-		open_url_post("/api/method/tna_planner.tna_planner.page.tna_dashboard.tna_dashboard.export", {
-			title: drill.title,
-			columns: JSON.stringify(columns.map((c) => c.label)),
-			rows: JSON.stringify(drill.rows.map((r) => columns.map((c) => c.value(r)))),
-		});
+		open_url_post(
+			"/api/method/tna_planner.tna_planner.page.tna_dashboard.tna_dashboard.export",
+			{
+				title: drill.title,
+				columns: JSON.stringify(columns.map((c) => c.label)),
+				rows: JSON.stringify(drill.rows.map((r) => columns.map((c) => c.value(r)))),
+			}
+		);
 	}
 }

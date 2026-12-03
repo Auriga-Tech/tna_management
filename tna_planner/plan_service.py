@@ -738,7 +738,7 @@ def change_template(plan_name, new_template, reason=None):
 		fresh[d.name] = (d.planned_start, d.planned_end)
 	for d in kept:
 		values = {
-			f: d.get(f) for f in COPY_FROM_TEMPLATE_ROW + ("duration", "total_float", "is_critical_path")
+			f: d.get(f) for f in (*COPY_FROM_TEMPLATE_ROW, "duration", "total_float", "is_critical_path")
 		}
 		if d.status == "Not Started":
 			values.update(planned_start=d.planned_start, planned_end=d.planned_end)

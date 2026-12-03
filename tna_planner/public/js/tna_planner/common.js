@@ -19,7 +19,7 @@ tna_planner.indicator = (health) =>
 		Delayed: "red",
 		"Completed On Time": "green",
 		"Completed Late": "orange",
-	})[health] || "gray";
+	}[health] || "gray");
 
 tna_planner.status_indicator = (status) =>
 	({
@@ -33,7 +33,7 @@ tna_planner.status_indicator = (status) =>
 		"Pending Approval": "purple",
 		Rejected: "red",
 		Skipped: "light-gray",
-	})[status] || "gray";
+	}[status] || "gray");
 
 tna_planner.chip = (text, health) => {
 	const color = tna_planner.health_color(health);
@@ -106,7 +106,9 @@ tna_planner.next_actions = (status, mode) => {
 				? ["In Progress", "Send for Approval", "Skipped", "On Hold"]
 				: ["In Progress", "Completed", "Skipped", "On Hold"];
 		case "In Progress":
-			return mode === "Approval" ? ["Send for Approval", "On Hold"] : ["Completed", "On Hold"];
+			return mode === "Approval"
+				? ["Send for Approval", "On Hold"]
+				: ["Completed", "On Hold"];
 		case "Rejected":
 			return ["Send for Approval", "On Hold"];
 		case "On Hold":
@@ -218,7 +220,10 @@ tna_planner.create_plans_dialog = (frm) => {
 							args: {
 								reference_doctype: frm.doctype,
 								reference_name: frm.doc.name,
-								lines: chosen.map((l) => ({ key: l.key, tna_template: l.tna_template })),
+								lines: chosen.map((l) => ({
+									key: l.key,
+									tna_template: l.tna_template,
+								})),
 								activate: values.activate,
 							},
 							freeze: true,
@@ -259,7 +264,10 @@ tna_planner.cancel_plans = (frm) => {
 					reason,
 				})
 				.then(({ message }) => {
-					frappe.show_alert({ message: __("{0} plan(s) cancelled", [message]), indicator: "orange" });
+					frappe.show_alert({
+						message: __("{0} plan(s) cancelled", [message]),
+						indicator: "orange",
+					});
 					frm.reload_doc();
 				}),
 		__("Cancel TNA Plans"),
@@ -279,13 +287,27 @@ function setup_reference_doctype(doctype, cfg) {
 				})
 				.then(({ message: plans }) => {
 					if (frappe.model.can_create("TNA Plan")) {
-						frm.add_custom_button(__("Create Plans"), () => tna_planner.create_plans_dialog(frm), group);
+						frm.add_custom_button(
+							__("Create Plans"),
+							() => tna_planner.create_plans_dialog(frm),
+							group
+						);
 					}
 					if (plans.length) {
-						frm.add_custom_button(__("View Plans ({0})", [plans.length]), () => tna_planner.show_plans(frm), group);
-						const open = plans.filter((p) => !["Cancelled", "Completed"].includes(p.status));
+						frm.add_custom_button(
+							__("View Plans ({0})", [plans.length]),
+							() => tna_planner.show_plans(frm),
+							group
+						);
+						const open = plans.filter(
+							(p) => !["Cancelled", "Completed"].includes(p.status)
+						);
 						if (open.length && frappe.model.can_write("TNA Plan")) {
-							frm.add_custom_button(__("Cancel Plans"), () => tna_planner.cancel_plans(frm), group);
+							frm.add_custom_button(
+								__("Cancel Plans"),
+								() => tna_planner.cancel_plans(frm),
+								group
+							);
 						}
 						const late = plans.filter((p) => p.health === "Delayed").length;
 						const risk = plans.filter((p) => p.health === "At Risk").length;

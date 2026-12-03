@@ -18,5 +18,6 @@ frappe.views.calendar["TNA Plan Activity"] = {
 		{ fieldtype: "Link", fieldname: "owner_user", options: "User", label: __("Owner") },
 		{ fieldtype: "Link", fieldname: "party", options: "Customer", label: __("Customer") },
 	],
-	get_events_method: "tna_planner.tna_planner.doctype.tna_plan_activity.tna_plan_activity.get_events",
+	get_events_method:
+		"tna_planner.tna_planner.doctype.tna_plan_activity.tna_plan_activity.get_events",
 };
