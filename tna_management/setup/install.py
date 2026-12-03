@@ -19,12 +19,6 @@ ACTIVITY_GROUPS = (
 	("Commercial", 90, "#546e7a"),
 )
 
-# Default groups renamed after 1.0.0: old name -> new name.
-RENAMED_GROUPS = {
-	"Order & Pre-production": "Order & Planning",
-	"Packing & Logistics": "Packing & Shipping",
-}
-
 DELAY_REASONS = (
 	("Customer approval pending", "Customer"),
 	("Customer changed specification", "Customer"),
