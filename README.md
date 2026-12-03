@@ -8,7 +8,7 @@ It is built for make-to-order, engineer-to-order and private-label manufacturing
 
 > **This is the `version-16` branch**, for **Frappe / ERPNext v16**. `main` carries the same code. A v15 release will follow on `version-15`.
 
-📘 **[User Manual](manual/USER_MANUAL.md)**: setup, daily use, every setting, troubleshooting.
+📘 **[User Manual](manual/TNA_Planner_User_Manual.docx)** (Word): set-up, every choice explained, daily use, troubleshooting.
 
 ---
 
@@ -76,7 +76,7 @@ bench --site your-site enable-scheduler
 4. Give users the roles **TNA Manager**, **TNA Planner**, **TNA Activity Owner** or **TNA Viewer**.
 5. Submit a Sales Order and click **TNA › Create Plans**.
 
-The [User Manual](manual/USER_MANUAL.md) walks through each step.
+The [User Manual](manual/TNA_Planner_User_Manual.docx) walks through each step.
 
 ### Uninstall
 
@@ -118,8 +118,7 @@ tna_planner/
 ├── tna_planner/doctype/      23 doctypes
 ├── tna_planner/report/       5 script reports
 └── tests/                    Engine unit tests and end-to-end tests
-docs/PLAN.md                  Product plan, design decisions and build status
-manual/USER_MANUAL.md         User manual
+manual/                       User manual (Word document)
 ```
 
 ---
