@@ -490,13 +490,14 @@ function render_table(frm, $body, acts) {
 					s
 				] || __(s));
 			const $btn = $(`<div class="dropdown">
-				<button class="btn btn-xs btn-default dropdown-toggle" data-toggle="dropdown">${__(
+				<button class="btn btn-xs btn-default dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown">${__(
 					"Update"
 				)}</button>
 				<div class="dropdown-menu dropdown-menu-right">${actions
 					.map((s) => `<a class="dropdown-item" data-status="${s}">${label(s)}</a>`)
 					.join("")}</div></div>`);
-			$btn.on("click", (e) => e.stopPropagation());
+			// Do not stop the click here: the dropdown opens through a handler on the document.
+			// The row click below ignores clicks that come from this cell instead.
 			$btn.find("[data-status]").on("click", (e) => {
 				const status = e.currentTarget.dataset.status;
 				if (status === "Send for Approval") {
@@ -507,7 +508,10 @@ function render_table(frm, $body, acts) {
 			});
 			$(tr).find(".tna-actions").append($btn);
 		}
-		$(tr).on("click", () => frappe.set_route("Form", "TNA Plan Activity", a.name));
+		$(tr).on("click", (e) => {
+			if ($(e.target).closest(".tna-actions").length) return;
+			frappe.set_route("Form", "TNA Plan Activity", a.name);
+		});
 	});
 }
 
@@ -535,9 +539,12 @@ function render_gantt(frm, $body, acts) {
 				end,
 				progress: done ? 100 : a.progress || 0,
 				dependencies: deps.join(","),
-				custom_class: `tna-${(a.health || "").replace(/ /g, "-")} ${
-					done ? "tna-done" : ""
-				}`,
+				// one class only: some Gantt versions add it with classList.add(), which rejects spaces
+				custom_class: a.health
+					? `tna-${a.health.replace(/ /g, "-")}`
+					: done
+					? "tna-done"
+					: "",
 				_a: a,
 			};
 		});
@@ -546,45 +553,40 @@ function render_gantt(frm, $body, acts) {
 		return;
 	}
 	$body.html(`<div class="tna-gantt"><svg></svg></div>`);
-	frappe
-		.require([
-			"assets/frappe/node_modules/frappe-gantt/dist/frappe-gantt.css",
-			"assets/frappe/node_modules/frappe-gantt/dist/frappe-gantt.min.js",
-		])
-		.then(() => {
-			// eslint-disable-next-line no-undef
-			new Gantt($body.find("svg")[0], tasks, {
-				view_mode: span_days(tasks) > 45 ? "Week" : "Day",
-				scroll_to: "today",
-				bar_height: 22,
-				readonly: true,
-				popup_on: "hover",
-				popup: ({ task, set_title, set_details }) => {
-					const a = task._a;
-					set_title(frappe.utils.escape_html(a.activity));
-					set_details(
-						[
-							`${__("Planned")}: ${fmt(a.planned_start)} – ${fmt(a.planned_end)}`,
-							a.baseline_end ? `${__("Baseline end")}: ${fmt(a.baseline_end)}` : "",
-							a.actual_start
-								? `${__("Actual")}: ${fmt(a.actual_start)} – ${
-										fmt(a.actual_end) || "…"
-								  }`
-								: "",
-							a.forecast_end && a.status !== "Completed"
-								? `${__("Forecast end")}: ${fmt(a.forecast_end)}`
-								: "",
-							`${__(a.status)}${a.health ? " · " + __(a.health) : ""}`,
-						]
-							.filter(Boolean)
-							.join("<br>")
-					);
-				},
-				custom_popup_html: (task) => {
-					const a = task._a;
-					return `<div class="details-container p-2"><b>${frappe.utils.escape_html(
-						a.activity
-					)}</b><br>
+	load_gantt().then(() => {
+		// eslint-disable-next-line no-undef
+		new Gantt($body.find("svg")[0], tasks, {
+			view_mode: span_days(tasks) > 45 ? "Week" : "Day",
+			scroll_to: "today",
+			bar_height: 22,
+			readonly: true,
+			popup_on: "hover",
+			popup: ({ task, set_title, set_details }) => {
+				const a = task._a;
+				set_title(frappe.utils.escape_html(a.activity));
+				set_details(
+					[
+						`${__("Planned")}: ${fmt(a.planned_start)} – ${fmt(a.planned_end)}`,
+						a.baseline_end ? `${__("Baseline end")}: ${fmt(a.baseline_end)}` : "",
+						a.actual_start
+							? `${__("Actual")}: ${fmt(a.actual_start)} – ${
+									fmt(a.actual_end) || "…"
+							  }`
+							: "",
+						a.forecast_end && a.status !== "Completed"
+							? `${__("Forecast end")}: ${fmt(a.forecast_end)}`
+							: "",
+						`${__(a.status)}${a.health ? " · " + __(a.health) : ""}`,
+					]
+						.filter(Boolean)
+						.join("<br>")
+				);
+			},
+			custom_popup_html: (task) => {
+				const a = task._a;
+				return `<div class="details-container p-2"><b>${frappe.utils.escape_html(
+					a.activity
+				)}</b><br>
 						${__("Planned")}: ${fmt(a.planned_start)} – ${fmt(a.planned_end)}<br>
 						${
 							a.actual_start
@@ -594,10 +596,28 @@ function render_gantt(frm, $body, acts) {
 								: ""
 						}
 						${__(a.status)}${a.health ? " · " + __(a.health) : ""}</div>`;
-				},
-				on_click: (task) => frappe.set_route("Form", "TNA Plan Activity", task.id),
-			});
+			},
+			on_click: (task) => frappe.set_route("Form", "TNA Plan Activity", task.id),
 		});
+	});
+}
+
+// Frappe 16 ships frappe-gantt 0.6 (frappe-gantt.min.js) in earlier releases and 1.x
+// (frappe-gantt.umd.js) in later ones, so load whichever file the site has.
+function load_gantt() {
+	if (typeof Gantt !== "undefined") return Promise.resolve();
+	const base = "/assets/frappe/node_modules/frappe-gantt/dist/";
+	return fetch(`${base}frappe-gantt.umd.js`, { method: "HEAD" })
+		.then((r) => r.ok)
+		.catch(() => false)
+		.then((has_umd) =>
+			frappe.require([
+				"assets/frappe/node_modules/frappe-gantt/dist/frappe-gantt.css",
+				`assets/frappe/node_modules/frappe-gantt/dist/frappe-gantt.${
+					has_umd ? "umd" : "min"
+				}.js`,
+			])
+		);
 }
 
 function span_days(tasks) {

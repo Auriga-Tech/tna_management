@@ -87,6 +87,8 @@
 .tna-schedule .gantt .bar-wrapper.tna-At-Risk .bar {
 	fill: var(--orange-200);
 }
+.tna-schedule .gantt .bar-wrapper.tna-Completed-On-Time .bar-progress,
+.tna-schedule .gantt .bar-wrapper.tna-Completed-Late .bar-progress,
 .tna-schedule .gantt .bar-wrapper.tna-done .bar-progress {
 	fill: var(--green-500);
 }

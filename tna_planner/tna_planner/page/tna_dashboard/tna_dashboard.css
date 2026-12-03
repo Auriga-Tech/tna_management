@@ -16,7 +16,14 @@
 	--td-grey: #b5b4b0;
 	background: var(--td-surface);
 	color: var(--td-ink);
-	padding: 4px 2px 40px;
+	padding: 8px 24px 40px;
+	max-width: 1600px;
+	margin: 0 auto;
+}
+@media (max-width: 768px) {
+	.tna-dash {
+		padding: 8px 12px 32px;
+	}
 }
 /* the dashboard stays white in both desk themes; the desk header follows the theme */
 html:not([data-theme="dark"]) .tna-dash-page .layout-main-section-wrapper,

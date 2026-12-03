@@ -1,6 +1,10 @@
-# TNA Planner
+<p align="center">
+  <img src="tna_planner/public/images/tna-planner.svg" alt="TNA Planner icon" width="96" height="96">
+</p>
 
-**Time & Action planning and tracking for manufacturing on ERPNext.**
+<h1 align="center">TNA Planner</h1>
+
+<p align="center"><b>Time & Action planning and tracking for manufacturing on ERPNext.</b></p>
 
 A Time & Action (T&A / TNA) plan lists every critical step between order confirmation and dispatch, gives each one a planned window worked out from the order or delivery date, an owner, and a way to prove it is done. TNA Planner tracks plan against actual so delays surface early enough to protect the delivery date.
 
