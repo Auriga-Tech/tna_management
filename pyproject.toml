@@ -12,6 +12,12 @@ dependencies = [
     # "frappe~=16.0.0" # Installed and managed by bench.
 ]
 
+[project.urls]
+Homepage = "https://aurigait.com/"
+Repository = "https://github.com/Auriga-Tech/tna_management"
+Privacy = "https://aurigait.com/"
+Terms = "https://aurigait.com/"
+
 [build-system]
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"

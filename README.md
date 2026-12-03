@@ -171,6 +171,13 @@ Issues and pull requests are welcome. Please branch from `version-16`, add tests
 
 Questions, bug reports and feature requests: open a GitHub issue, or email **ronak@aurigait.com**.
 
+## Privacy policy and terms
+
+- Privacy policy: https://aurigait.com/
+- Terms of use: https://aurigait.com/
+
+TNA Planner runs inside your own Frappe site and sends no data to Auriga IT or any third party. The only messages it sends are reminder emails from your site to your own users, through your site's email account. These links will move to dedicated pages.
+
 ## License
 
 MIT. See [license.txt](license.txt).
