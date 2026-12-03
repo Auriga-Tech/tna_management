@@ -352,6 +352,15 @@ function span(a, b) {
 	return `${short(a)}${b && b !== a ? ` – ${short(b)}` : ""}`;
 }
 
+function product(frm) {
+	const d = frm.doc;
+	if (!d.item_image) return "";
+	const name = frappe.utils.escape_html(d.item_name || d.item_code || "");
+	return `<div class="d-flex align-items-center mb-3">${tna_management.thumb(d.item_image, 72)}
+		<div><div class="font-weight-bold">${name}</div>
+		<div class="text-muted small">${frappe.utils.escape_html(d.item_code || "")}</div></div></div>`;
+}
+
 function summary(frm, colors) {
 	const d = frm.doc;
 	const slack = d.slack_days || 0;
@@ -398,6 +407,7 @@ function render_schedule(frm) {
 			.join("");
 		$wrap.html(`
 			<div class="tna-schedule">
+				${product(frm)}
 				${summary(frm, colors)}
 				<div class="tna-toolbar">
 					<div class="tna-legend">${legend}<span><span class="tna-critical">●</span> ${__(

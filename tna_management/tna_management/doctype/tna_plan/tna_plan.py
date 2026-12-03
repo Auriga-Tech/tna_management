@@ -6,7 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate
 
-from tna_management import plan_service
+from tna_management import item_images, plan_service
 from tna_management.utils import get_settings, is_manager, is_planner
 
 
@@ -45,6 +45,7 @@ class TNAPlan(Document):
 			self.variant_of = item.variant_of
 			self.item_group = item.item_group
 			self.uom = self.uom or item.stock_uom
+		self.item_image = item_images.image_of(self.item_code)
 
 	def set_title(self):
 		if self.plan_title:
@@ -91,13 +92,10 @@ class TNAPlan(Document):
 			):
 				frappe.flags.tna_reschedule_draft = self.name
 			return
-		changed = [
-			f
-			for f in ("plan_owner", "target_date", "party", "item_code", "company")
-			if prev.get(f) != self.get(f)
-		]
+		fields = ("plan_owner", "target_date", "party", "item_code", "item_image", "company")
+		changed = [f for f in fields if prev.get(f) != self.get(f)]
 		if changed:
-			for f in ("plan_owner", "target_date", "party", "item_code", "company"):
+			for f in fields:
 				frappe.db.set_value(
 					"TNA Plan Activity", {"tna_plan": self.name}, f, self.get(f), update_modified=False
 				)

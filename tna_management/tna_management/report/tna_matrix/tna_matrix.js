@@ -32,6 +32,7 @@ frappe.query_reports["TNA Matrix"] = {
 	formatter(value, row, column, data, default_formatter) {
 		const formatted = default_formatter(value, row, column, data);
 		if (!data) return formatted;
+		if (column.fieldname === "item_code") return tna_management.thumb(data.item_image) + formatted;
 		if (column.fieldname === "health" && value) return tna_management.chip(value, value);
 		if (column.fieldname && column.fieldname.startsWith("a_")) {
 			const status = data[`${column.fieldname}_s`];

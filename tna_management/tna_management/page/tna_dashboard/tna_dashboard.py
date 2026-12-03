@@ -73,6 +73,7 @@ def _plans(filters):
 			"party",
 			"item_code",
 			"item_name",
+			"item_image",
 			"qty",
 			"uom",
 			"plan_owner",
@@ -128,6 +129,7 @@ def _activities(plans, today_):
 		classify(a, plan.status, today_, soon)
 		a.party = plan.party
 		a.item_name = plan.item_name or plan.item_code
+		a.item_image = plan.item_image
 	return rows
 
 

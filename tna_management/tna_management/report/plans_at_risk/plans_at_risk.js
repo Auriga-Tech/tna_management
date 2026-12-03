@@ -16,6 +16,7 @@ frappe.query_reports["Plans at Risk"] = {
 	formatter(value, row, column, data, default_formatter) {
 		const out = default_formatter(value, row, column, data);
 		if (column.fieldname === "health" && value) return tna_management.chip(value, value);
+		if (column.fieldname === "item_code" && data) return tna_management.thumb(data.item_image) + out;
 		if (column.fieldname === "slip_days" && value > 0)
 			return `<span class="text-danger font-weight-bold">+${out}</span>`;
 		return out;

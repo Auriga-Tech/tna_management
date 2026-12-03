@@ -25,6 +25,7 @@ def execute(filters=None):
 			"reference_name",
 			"party",
 			"item_code",
+			"item_image",
 			"plan_owner",
 			"target_date",
 			"projected_end_date",
@@ -59,6 +60,7 @@ def execute(filters=None):
 		{"fieldname": "name", "label": _("Plan"), "fieldtype": "Link", "options": "TNA Plan", "width": 140},
 		{"fieldname": "plan_title", "label": _("Title"), "fieldtype": "Data", "width": 200},
 		{"fieldname": "party", "label": _("Party"), "fieldtype": "Data", "width": 140},
+		{"fieldname": "item_code", "label": _("Item"), "fieldtype": "Link", "options": "Item", "width": 190},
 		{
 			"fieldname": "plan_owner",
 			"label": _("Plan Owner"),

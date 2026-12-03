@@ -5,6 +5,11 @@ frappe.provide("tna_management");
 
 const DONE = ["Completed", "Skipped", "Cancelled"];
 
+tna_management.thumb = (url, size = 28) =>
+	url
+		? `<img src="${frappe.utils.escape_html(encodeURI(url))}" alt="" loading="lazy" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:6px;margin-right:8px;vertical-align:middle">`
+		: "";
+
 tna_management.config = () => (frappe.boot && frappe.boot.tna_management) || {};
 
 tna_management.health_color = (health) => {

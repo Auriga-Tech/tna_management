@@ -200,7 +200,7 @@ class TNADashboard {
 				{ label: __("Customer"), ...text("party") },
 				{
 					label: __("Item"),
-					html: (r) => this.esc(r.item_name || r.item_code),
+					html: (r) => tna_management.thumb(r.item_image) + this.esc(r.item_name || r.item_code),
 					value: (r) => r.item_name || r.item_code || "",
 				},
 				{ label: __("Qty"), ...count("qty") },
@@ -261,7 +261,11 @@ class TNADashboard {
 			},
 			{ label: __("Plan"), ...link("TNA Plan", "tna_plan") },
 			{ label: __("Customer"), ...text("party") },
-			{ label: __("Item"), ...text("item_name") },
+			{
+				label: __("Item"),
+				...text("item_name"),
+				html: (r) => tna_management.thumb(r.item_image) + this.esc(r.item_name),
+			},
 			{ label: __("Owner"), ...owner("owner_user") },
 			{ label: __("Planned End"), ...date("planned_end") },
 			{ label: __("Actual End"), ...date("actual_end") },
@@ -357,7 +361,7 @@ class TNADashboard {
 			kpi(
 				__("Plans At Risk"),
 				this.num(health("At Risk").length),
-				__("forecast or start slipping"),
+				__("late steps, forecast within target"),
 				"var(--td-amber)",
 				"#8f6200",
 				"plans",
@@ -366,7 +370,7 @@ class TNADashboard {
 			kpi(
 				__("Plans Delayed"),
 				this.num(health("Delayed").length),
-				__("past a planned date"),
+				__("forecast ends after target date"),
 				"var(--td-red)",
 				"#a92a2a",
 				"plans",

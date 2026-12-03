@@ -80,6 +80,7 @@ def get_plans(filters):
 			"reference_name",
 			"party",
 			"item_code",
+			"item_image",
 			"qty",
 			"target_date",
 			"projected_end_date",

@@ -167,3 +167,7 @@ def after_migrate():
 		from tna_management.setup import custom_fields
 
 		custom_fields.sync()
+	if frappe.db.has_column("TNA Plan", "item_image"):
+		from tna_management import item_images
+
+		item_images.sync()

@@ -31,6 +31,7 @@
   "cb_ref",
   "item_code",
   "item_name",
+  "item_image",
   "variant_of",
   "item_group",
   "qty",
@@ -240,6 +241,16 @@
    "fieldname": "item_name",
    "fieldtype": "Data",
    "label": "Item Name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Product Image",
+   "no_copy": 1,
+   "print_hide": 1,
    "read_only": 1
   },
   {
@@ -457,7 +468,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-19 12:00:00.000000",
+ "modified": "2026-12-03 17:30:00.000000",
  "modified_by": "Administrator",
  "module": "TNA Management",
  "name": "TNA Plan",
@@ -524,5 +535,6 @@
  "sort_order": "DESC",
  "states": [],
  "title_field": "plan_title",
- "track_changes": 1
+ "track_changes": 1,
+ "image_field": "item_image"
 }

@@ -199,6 +199,7 @@ def set_reference_fields(doc, plan):
 		"party_type",
 		"party",
 		"item_code",
+		"item_image",
 		"target_date",
 		"plan_owner",
 	):

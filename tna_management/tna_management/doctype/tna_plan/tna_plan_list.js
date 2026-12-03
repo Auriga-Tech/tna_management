@@ -2,7 +2,14 @@
 // For license information, please see license.txt
 
 frappe.listview_settings["TNA Plan"] = {
-	add_fields: ["status", "health", "progress", "target_date", "projected_end_date"],
+	add_fields: [
+		"status",
+		"health",
+		"progress",
+		"target_date",
+		"projected_end_date",
+		"item_image",
+	],
 	get_indicator(doc) {
 		if (doc.health && ["Planned", "In Progress", "Completed"].includes(doc.status)) {
 			return [
@@ -18,6 +25,9 @@ frappe.listview_settings["TNA Plan"] = {
 		];
 	},
 	formatters: {
+		item_name(value, df, doc) {
+			return tna_management.thumb(doc.item_image, 22) + frappe.utils.escape_html(value || "");
+		},
 		progress(value) {
 			return `${Math.round(value || 0)}%`;
 		},

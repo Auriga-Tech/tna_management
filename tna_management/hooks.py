@@ -35,6 +35,7 @@ before_uninstall = "tna_management.setup.install.before_uninstall"
 # One generic handler for every doctype. It returns immediately unless the doctype
 # is listed under Plan Sources or Progress From Documents in TNA Settings.
 doc_events = {
+	"Item": {"on_update": "tna_management.item_images.on_item_update"},
 	"*": {
 		"on_update": "tna_management.events.handle",
 		"on_submit": "tna_management.events.handle",
