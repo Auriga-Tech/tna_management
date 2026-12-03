@@ -1,0 +1,528 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-19 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_tab",
+  "naming_series",
+  "plan_title",
+  "status",
+  "health",
+  "cb_main",
+  "company",
+  "plan_owner",
+  "department",
+  "cb_main2",
+  "tna_template",
+  "template_version",
+  "responsibility_rule",
+  "schedule_view_section",
+  "schedule_html",
+  "details_tab",
+  "reference_section",
+  "reference_doctype",
+  "reference_name",
+  "reference_row",
+  "party_type",
+  "party",
+  "party_reference",
+  "cb_ref",
+  "item_code",
+  "item_name",
+  "variant_of",
+  "item_group",
+  "qty",
+  "uom",
+  "schedule_section",
+  "scheduling_direction",
+  "day_mode",
+  "holiday_list",
+  "buffer_days",
+  "cb_sched",
+  "order_date",
+  "start_date",
+  "target_date",
+  "cb_sched2",
+  "planned_end_date",
+  "baseline_end_date",
+  "projected_end_date",
+  "slack_days",
+  "tracking_section",
+  "progress",
+  "activity_count",
+  "completed_count",
+  "delayed_count",
+  "cb_tracking",
+  "baseline_locked",
+  "revision_no",
+  "replan_required",
+  "replan_reason",
+  "cb_tracking2",
+  "activated_on",
+  "completed_on",
+  "project",
+  "notes_section",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_tab",
+   "fieldtype": "Tab Break",
+   "label": "Plan"
+  },
+  {
+   "default": "TNA-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "TNA-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "plan_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nPlanned\nIn Progress\nCompleted\nOn Hold\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "health",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Health",
+   "no_copy": 1,
+   "options": "\nOn Track\nAt Risk\nDelayed\nCompleted On Time\nCompleted Late",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "plan_owner",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Plan Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "cb_main2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tna_template",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "TNA Template",
+   "options": "TNA Template",
+   "reqd": 1
+  },
+  {
+   "fieldname": "template_version",
+   "fieldtype": "Int",
+   "label": "Template Version",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "responsibility_rule",
+   "fieldtype": "Link",
+   "label": "Responsibility Rule",
+   "options": "TNA Responsibility Rule"
+  },
+  {
+   "fieldname": "schedule_view_section",
+   "fieldtype": "Section Break",
+   "label": "Activities"
+  },
+  {
+   "fieldname": "schedule_html",
+   "fieldtype": "HTML",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "reference_section",
+   "fieldtype": "Section Break",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Reference DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Reference",
+   "options": "reference_doctype",
+   "search_index": 1
+  },
+  {
+   "fieldname": "reference_row",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Reference Line",
+   "no_copy": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "label": "Party Type",
+   "options": "\nCustomer\nSupplier"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Party",
+   "options": "party_type"
+  },
+  {
+   "description": "e.g. the customer's PO number",
+   "fieldname": "party_reference",
+   "fieldtype": "Data",
+   "label": "Party Reference"
+  },
+  {
+   "fieldname": "cb_ref",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variant_of",
+   "fieldtype": "Link",
+   "label": "Item Template",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Quantity"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "scheduling_direction",
+   "fieldtype": "Select",
+   "label": "Scheduling Direction",
+   "options": "Backward\nForward"
+  },
+  {
+   "fieldname": "day_mode",
+   "fieldtype": "Select",
+   "label": "Day Mode",
+   "options": "Working Days\nCalendar Days"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "buffer_days",
+   "fieldtype": "Int",
+   "label": "Buffer Days"
+  },
+  {
+   "fieldname": "cb_sched",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Order Date"
+  },
+  {
+   "description": "Forward plans start here. Backward plans compute it.",
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "description": "Delivery / ex-factory date",
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Target Date"
+  },
+  {
+   "fieldname": "cb_sched2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_end_date",
+   "fieldtype": "Date",
+   "label": "Planned End",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "baseline_end_date",
+   "fieldtype": "Date",
+   "label": "Baseline End",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "projected_end_date",
+   "fieldtype": "Date",
+   "label": "Projected End",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Target minus projected end",
+   "fieldname": "slack_days",
+   "fieldtype": "Int",
+   "label": "Slack (Days)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Percent",
+   "label": "Progress",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "activity_count",
+   "fieldtype": "Int",
+   "label": "Activities",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_count",
+   "fieldtype": "Int",
+   "label": "Completed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "delayed_count",
+   "fieldtype": "Int",
+   "label": "Delayed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_tracking",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "baseline_locked",
+   "fieldtype": "Check",
+   "label": "Baseline Locked",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "revision_no",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "replan_required",
+   "fieldtype": "Check",
+   "label": "Re-plan Required",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "replan_required",
+   "fieldname": "replan_reason",
+   "fieldtype": "Small Text",
+   "label": "Re-plan Reason",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_tracking2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activated_on",
+   "fieldtype": "Datetime",
+   "label": "Activated On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Completed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "no_copy": 1,
+   "options": "Project",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-19 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TNA Management",
+ "name": "TNA Plan",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Planner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Activity Owner"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Viewer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "plan_title,reference_name,party,item_code",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "plan_title",
+ "track_changes": 1
+}

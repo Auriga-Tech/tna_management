@@ -26,7 +26,7 @@
 	"root": true,
 	"globals": {
 		"frappe": true,
-		"tna_planner": true,
+		"tna_management": true,
 		"Vue": true,
 		"SetVueGlobals": true,
 		"__": true,

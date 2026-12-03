@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-11-19 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_doctype",
+  "enabled",
+  "granularity",
+  "create_mode",
+  "default_template",
+  "fields_section",
+  "items_field",
+  "item_field",
+  "qty_field",
+  "uom_field",
+  "include_packed_items",
+  "cb_fields",
+  "start_date_field",
+  "target_date_field",
+  "party_type",
+  "party_field",
+  "party_reference_field",
+  "change_section",
+  "on_cancel",
+  "on_target_date_change",
+  "cb_change",
+  "on_qty_change"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Reference DocType",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "columns": 2,
+   "default": "Line",
+   "fieldname": "granularity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Plan Per",
+   "options": "Line\nItem Template\nItem Group\nDocument"
+  },
+  {
+   "columns": 2,
+   "default": "Manual",
+   "fieldname": "create_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Create Mode",
+   "options": "Manual\nAuto On Submit\nPrompt On Submit"
+  },
+  {
+   "columns": 2,
+   "fieldname": "default_template",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Default Template",
+   "options": "TNA Template"
+  },
+  {
+   "fieldname": "fields_section",
+   "fieldtype": "Section Break",
+   "label": "Field Mapping"
+  },
+  {
+   "default": "items",
+   "description": "Child table holding the lines, e.g. items",
+   "fieldname": "items_field",
+   "fieldtype": "Data",
+   "label": "Items Table Field"
+  },
+  {
+   "default": "item_code",
+   "fieldname": "item_field",
+   "fieldtype": "Data",
+   "label": "Item Field"
+  },
+  {
+   "default": "qty",
+   "fieldname": "qty_field",
+   "fieldtype": "Data",
+   "label": "Quantity Field"
+  },
+  {
+   "default": "uom",
+   "fieldname": "uom_field",
+   "fieldtype": "Data",
+   "label": "UOM Field"
+  },
+  {
+   "description": "Plan the components of product bundles (packed_items) as separate lines",
+   "fieldname": "include_packed_items",
+   "fieldtype": "Check",
+   "label": "Include Packed Items"
+  },
+  {
+   "fieldname": "cb_fields",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "transaction_date",
+   "description": "Header field the plan starts from when scheduling forward",
+   "fieldname": "start_date_field",
+   "fieldtype": "Data",
+   "label": "Start Date Field"
+  },
+  {
+   "default": "delivery_date",
+   "description": "Looked up on the line first, then the header",
+   "fieldname": "target_date_field",
+   "fieldtype": "Data",
+   "label": "Target Date Field"
+  },
+  {
+   "default": "Customer",
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "label": "Party Type",
+   "options": "\nCustomer\nSupplier"
+  },
+  {
+   "default": "customer",
+   "fieldname": "party_field",
+   "fieldtype": "Data",
+   "label": "Party Field"
+  },
+  {
+   "default": "po_no",
+   "fieldname": "party_reference_field",
+   "fieldtype": "Data",
+   "label": "Party Reference Field"
+  },
+  {
+   "fieldname": "change_section",
+   "fieldtype": "Section Break",
+   "label": "When the Reference Changes"
+  },
+  {
+   "default": "Block",
+   "fieldname": "on_cancel",
+   "fieldtype": "Select",
+   "label": "On Cancel",
+   "options": "Block\nCancel Plans"
+  },
+  {
+   "default": "Notify",
+   "fieldname": "on_target_date_change",
+   "fieldtype": "Select",
+   "label": "On Target Date Change",
+   "options": "Ignore\nNotify\nFlag For Re-plan\nAuto Re-plan"
+  },
+  {
+   "fieldname": "cb_change",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Update Quantity",
+   "fieldname": "on_qty_change",
+   "fieldtype": "Select",
+   "label": "On Quantity Change",
+   "options": "Ignore\nUpdate Quantity\nUpdate And Re-plan"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-19 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TNA Management",
+ "name": "TNA Reference DocType",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

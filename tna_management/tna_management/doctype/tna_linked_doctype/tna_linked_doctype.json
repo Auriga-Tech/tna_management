@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "creation": "2026-11-19 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "linked_doctype",
+  "enabled",
+  "trigger_event",
+  "item_level",
+  "auto_link",
+  "reverse_on_cancel",
+  "fields_section",
+  "date_field",
+  "items_field",
+  "cb_fields",
+  "qty_field",
+  "item_field",
+  "match_by_item"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "linked_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "DocType",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "columns": 1,
+   "default": "Submit",
+   "fieldname": "trigger_event",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Completes On",
+   "options": "Submit\nSave"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "item_level",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Link Per Line"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "description": "Find the plan through the document's own Sales Order references",
+   "fieldname": "auto_link",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Auto Link"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "reverse_on_cancel",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Reverse On Cancel"
+  },
+  {
+   "fieldname": "fields_section",
+   "fieldtype": "Section Break",
+   "label": "Field Mapping"
+  },
+  {
+   "description": "Blank: posting_date, then transaction_date, then today",
+   "fieldname": "date_field",
+   "fieldtype": "Data",
+   "label": "Actual Date Field"
+  },
+  {
+   "default": "items",
+   "fieldname": "items_field",
+   "fieldtype": "Data",
+   "label": "Items Table Field"
+  },
+  {
+   "fieldname": "cb_fields",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "qty",
+   "fieldname": "qty_field",
+   "fieldtype": "Data",
+   "label": "Quantity Field"
+  },
+  {
+   "default": "item_code",
+   "fieldname": "item_field",
+   "fieldtype": "Data",
+   "label": "Item Field"
+  },
+  {
+   "description": "For documents without a Sales Order reference (e.g. BOM): link to open plans for the same item or item template",
+   "fieldname": "match_by_item",
+   "fieldtype": "Check",
+   "label": "Match Open Plans By Item"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-19 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TNA Management",
+ "name": "TNA Linked DocType",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

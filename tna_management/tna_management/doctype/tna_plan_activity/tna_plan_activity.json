@@ -1,0 +1,636 @@
+{
+ "actions": [],
+ "creation": "2026-11-19 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tna_plan",
+  "activity",
+  "activity_group",
+  "sequence",
+  "cb_main",
+  "status",
+  "health",
+  "progress",
+  "cb_main2",
+  "owner_user",
+  "backup_user",
+  "escalation_user",
+  "owner_role",
+  "dates_section",
+  "planned_start",
+  "planned_end",
+  "duration",
+  "cb_dates",
+  "actual_start",
+  "actual_end",
+  "actual_duration",
+  "cb_dates2",
+  "baseline_start",
+  "baseline_end",
+  "delay_days",
+  "cb_dates3",
+  "forecast_start",
+  "forecast_end",
+  "total_float",
+  "is_critical_path",
+  "delay_section",
+  "delay_reason",
+  "delay_category",
+  "cb_delay",
+  "delay_remarks",
+  "remarks",
+  "completion_section",
+  "completion_mode",
+  "linked_doctype",
+  "completion_basis",
+  "cb_completion",
+  "qty_threshold",
+  "completed_qty",
+  "approval_round",
+  "checklist_template",
+  "linked_documents",
+  "checklist",
+  "approval_rounds",
+  "dependency_section",
+  "predecessors",
+  "offset_days",
+  "alert_before_days",
+  "cb_dep",
+  "is_milestone",
+  "is_mandatory",
+  "compressible",
+  "cb_dep2",
+  "duration_basis",
+  "qty_per_day",
+  "min_duration",
+  "max_duration",
+  "reference_section",
+  "company",
+  "plan_status",
+  "plan_owner",
+  "target_date",
+  "cb_ref",
+  "reference_doctype",
+  "reference_name",
+  "party_type",
+  "party",
+  "item_code",
+  "task",
+  "escalation_level",
+  "last_reminder_on",
+  "assigned"
+ ],
+ "fields": [
+  {
+   "fieldname": "tna_plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "TNA Plan",
+   "options": "TNA Plan",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Activity",
+   "options": "TNA Activity",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "activity.activity_group",
+   "fieldname": "activity_group",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Activity Group",
+   "options": "TNA Activity Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence"
+  },
+  {
+   "fieldname": "cb_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Not Started\nIn Progress\nPending Approval\nCompleted\nRejected\nOn Hold\nSkipped\nCancelled"
+  },
+  {
+   "fieldname": "health",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Health",
+   "no_copy": 1,
+   "options": "\nOn Track\nAt Risk\nDelayed\nCompleted On Time\nCompleted Late",
+   "read_only": 1
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Percent",
+   "label": "Progress",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_main2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "backup_user",
+   "fieldtype": "Link",
+   "label": "Backup",
+   "options": "User"
+  },
+  {
+   "fieldname": "escalation_user",
+   "fieldtype": "Link",
+   "label": "Escalate To",
+   "options": "User"
+  },
+  {
+   "fieldname": "owner_role",
+   "fieldtype": "Link",
+   "label": "Owner Role",
+   "options": "Role"
+  },
+  {
+   "fieldname": "dates_section",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "planned_start",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Planned Start"
+  },
+  {
+   "fieldname": "planned_end",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Planned End"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "label": "Duration (Days)"
+  },
+  {
+   "fieldname": "cb_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_start",
+   "fieldtype": "Date",
+   "label": "Actual Start",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "actual_end",
+   "fieldtype": "Date",
+   "label": "Actual End",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "actual_duration",
+   "fieldtype": "Int",
+   "label": "Actual Duration",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_dates2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "baseline_start",
+   "fieldtype": "Date",
+   "label": "Baseline Start",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "baseline_end",
+   "fieldtype": "Date",
+   "label": "Baseline End",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "delay_days",
+   "fieldtype": "Int",
+   "label": "Delay (Days)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_dates3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "forecast_start",
+   "fieldtype": "Date",
+   "label": "Forecast Start",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "forecast_end",
+   "fieldtype": "Date",
+   "label": "Forecast End",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_float",
+   "fieldtype": "Int",
+   "label": "Float (Days)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_critical_path",
+   "fieldtype": "Check",
+   "label": "On Critical Path",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "delay_section",
+   "fieldtype": "Section Break",
+   "label": "Delay & Remarks"
+  },
+  {
+   "fieldname": "delay_reason",
+   "fieldtype": "Link",
+   "label": "Delay Reason",
+   "options": "TNA Delay Reason"
+  },
+  {
+   "fetch_from": "delay_reason.category",
+   "fieldname": "delay_category",
+   "fieldtype": "Data",
+   "label": "Delay Responsibility",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_delay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delay_remarks",
+   "fieldtype": "Small Text",
+   "label": "Delay Remarks"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "completion_section",
+   "fieldtype": "Section Break",
+   "label": "Completion"
+  },
+  {
+   "fieldname": "completion_mode",
+   "fieldtype": "Select",
+   "label": "Completion Mode",
+   "options": "Manual\nLinked Document\nChecklist\nApproval\nCustom Handler",
+   "read_only": 1
+  },
+  {
+   "fieldname": "linked_doctype",
+   "fieldtype": "Link",
+   "label": "Linked DocType",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completion_basis",
+   "fieldtype": "Select",
+   "label": "Completes When",
+   "options": "First Document\nQuantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_completion",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qty_threshold",
+   "fieldtype": "Percent",
+   "label": "Quantity Threshold",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_qty",
+   "fieldtype": "Float",
+   "label": "Completed Quantity",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_round",
+   "fieldtype": "Int",
+   "label": "Approval Round",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "checklist_template",
+   "fieldtype": "Link",
+   "label": "Checklist Template",
+   "options": "TNA Checklist Template",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.completion_mode=='Linked Document' || (doc.linked_documents||[]).length",
+   "fieldname": "linked_documents",
+   "fieldtype": "Table",
+   "label": "Linked Documents",
+   "no_copy": 1,
+   "options": "TNA Plan Activity Document"
+  },
+  {
+   "depends_on": "eval:(doc.checklist||[]).length",
+   "fieldname": "checklist",
+   "fieldtype": "Table",
+   "label": "Checklist",
+   "options": "TNA Activity Checklist"
+  },
+  {
+   "depends_on": "eval:doc.completion_mode=='Approval'",
+   "fieldname": "approval_rounds",
+   "fieldtype": "Table",
+   "label": "Approval Rounds",
+   "no_copy": 1,
+   "options": "TNA Approval Round"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "dependency_section",
+   "fieldtype": "Section Break",
+   "label": "Scheduling Rules"
+  },
+  {
+   "description": "Sequence numbers, e.g. 2, 3SS+1",
+   "fieldname": "predecessors",
+   "fieldtype": "Data",
+   "label": "Predecessors"
+  },
+  {
+   "fieldname": "offset_days",
+   "fieldtype": "Int",
+   "label": "Offset (Days)"
+  },
+  {
+   "fieldname": "alert_before_days",
+   "fieldtype": "Int",
+   "label": "Remind Before Due (Days)"
+  },
+  {
+   "fieldname": "cb_dep",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_milestone",
+   "fieldtype": "Check",
+   "label": "Milestone"
+  },
+  {
+   "fieldname": "is_mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory"
+  },
+  {
+   "fieldname": "compressible",
+   "fieldtype": "Check",
+   "label": "Can Be Compressed"
+  },
+  {
+   "fieldname": "cb_dep2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Fixed",
+   "fieldname": "duration_basis",
+   "fieldtype": "Select",
+   "label": "Duration Basis",
+   "options": "Fixed\nPer Quantity"
+  },
+  {
+   "fieldname": "qty_per_day",
+   "fieldtype": "Float",
+   "label": "Quantity Per Day"
+  },
+  {
+   "fieldname": "min_duration",
+   "fieldtype": "Int",
+   "label": "Minimum Days"
+  },
+  {
+   "fieldname": "max_duration",
+   "fieldtype": "Int",
+   "label": "Maximum Days"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "reference_section",
+   "fieldtype": "Section Break",
+   "label": "Plan Reference"
+  },
+  {
+   "fetch_from": "tna_plan.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_status",
+   "fieldtype": "Data",
+   "label": "Plan Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_owner",
+   "fieldtype": "Link",
+   "label": "Plan Owner",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Plan Target Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_ref",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference DocType",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Reference",
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Data",
+   "label": "Party Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Party",
+   "options": "party_type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "ERPNext Task",
+   "no_copy": 1,
+   "options": "Task",
+   "read_only": 1
+  },
+  {
+   "fieldname": "escalation_level",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Escalation Level",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_reminder_on",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Last Reminder",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "assigned",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Assigned",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-19 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TNA Management",
+ "name": "TNA Plan Activity",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Planner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Activity Owner",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "TNA Viewer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "activity,tna_plan,status",
+ "show_title_field_in_link": 1,
+ "sort_field": "planned_end",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "activity",
+ "track_changes": 1
+}

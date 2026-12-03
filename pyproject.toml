@@ -1,5 +1,5 @@
 [project]
-name = "tna_planner"
+name = "tna_management"
 authors = [
     { name = "Auriga IT", email = "ronak@aurigait.com" }
 ]

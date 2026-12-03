@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="tna_planner/public/images/tna-planner.svg" alt="TNA Planner icon" width="96" height="96">
+  <img src="tna_management/public/images/tna-management.svg" alt="TNA Management icon" width="96" height="96">
 </p>
 
-<h1 align="center">TNA Planner</h1>
+<h1 align="center">TNA Management</h1>
 
 <p align="center"><b>Time & Action planning and tracking for manufacturing on ERPNext.</b></p>
 
-A Time & Action (T&A / TNA) plan lists every critical step between order confirmation and dispatch, gives each one a planned window worked out from the order or delivery date, an owner, and a way to prove it is done. TNA Planner tracks plan against actual so delays surface early enough to protect the delivery date.
+A Time & Action (T&A / TNA) plan lists every critical step between order confirmation and dispatch, gives each one a planned window worked out from the order or delivery date, an owner, and a way to prove it is done. TNA Management tracks plan against actual so delays surface early enough to protect the delivery date.
 
 It is built for make-to-order, engineer-to-order and private-label manufacturing: apparel and textiles, home furnishing and hard goods, footwear, engineering, pharma and food contract manufacturing, electronics, packaging. Nothing industry-specific is hard-coded; industry packs are optional starting points you load and edit.
 
 > **This is the `version-16` branch**, for **Frappe / ERPNext v16**. `main` carries the same code. A v15 release will follow on `version-15`.
 
-📘 **[User Manual](manual/TNA_Planner_User_Manual.docx)** (Word): set-up, every choice explained, daily use, troubleshooting.
+📘 **[User Manual](manual/TNA_Management_User_Manual.docx)** (Word): set-up, every choice explained, daily use, troubleshooting.
 
 ---
 
@@ -61,9 +61,9 @@ Requires ERPNext (`required_apps = ["erpnext"]`). MariaDB is the tested database
 ```bash
 cd ~/frappe-bench
 bench get-app https://github.com/Auriga-Tech/tna_management.git --branch version-16
-bench --site your-site install-app tna_planner
+bench --site your-site install-app tna_management
 bench --site your-site migrate
-bench build --app tna_planner
+bench build --app tna_management
 ```
 
 Make sure the scheduler is enabled and workers are running, so reminders, escalation and the nightly health refresh run:
@@ -80,12 +80,12 @@ bench --site your-site enable-scheduler
 4. Give users the roles **TNA Manager**, **TNA Planner**, **TNA Activity Owner** or **TNA Viewer**.
 5. Submit a Sales Order and click **TNA › Create Plans**.
 
-The [User Manual](manual/TNA_Planner_User_Manual.docx) walks through each step.
+The [User Manual](manual/TNA_Management_User_Manual.docx) walks through each step.
 
 ### Uninstall
 
 ```bash
-bench --site your-site uninstall-app tna_planner
+bench --site your-site uninstall-app tna_management
 ```
 
 The TNA fields added to ERPNext documents are removed.
@@ -95,7 +95,7 @@ The TNA fields added to ERPNext documents are removed.
 ## Upgrading
 
 ```bash
-cd apps/tna_planner && git pull && cd ../.. && bench --site your-site migrate && bench build --app tna_planner
+cd apps/tna_management && git pull && cd ../.. && bench --site your-site migrate && bench build --app tna_management
 ```
 
 Settings, templates and rules you changed are never overwritten by an upgrade or by loading a preset again.
@@ -105,7 +105,7 @@ Settings, templates and rules you changed are never overwritten by an upgrade or
 ## Project layout
 
 ```
-tna_planner/
+tna_management/
 ├── scheduling/engine.py      Scheduling engine (pure Python): dependencies, calendars, CPM, compression, forecast
 ├── scheduling/planner.py     Calendars from Holiday Lists; engine input from templates and plans
 ├── plan_service.py           Plan lifecycle: build, activate, health/forecast refresh, re-plan, template change, cancel
@@ -119,8 +119,8 @@ tna_planner/
 ├── events.py                 Single doc_events entry point
 ├── permissions.py            Owner-only updates, plan visibility
 ├── setup/                    Install defaults, runtime custom fields, industry presets (setup/presets/*.json)
-├── tna_planner/doctype/      23 doctypes
-├── tna_planner/report/       5 script reports
+├── tna_management/doctype/      23 doctypes
+├── tna_management/report/       5 script reports
 └── tests/                    Engine unit tests and end-to-end tests
 manual/                       User manual (Word document)
 ```
@@ -153,7 +153,7 @@ Any submittable doctype can be added as a plan source or as a document that prog
 ```bash
 # run the tests (needs a site with allow_tests enabled)
 bench --site test-site set-config allow_tests true
-bench --site test-site run-tests --app tna_planner --test-category all
+bench --site test-site run-tests --app tna_management --test-category all
 
 # lint and format
 pre-commit install
@@ -179,7 +179,7 @@ Questions, bug reports and feature requests: open a GitHub issue, or email **ron
 - Privacy policy: https://aurigait.com/
 - Terms of use: https://aurigait.com/
 
-TNA Planner runs inside your own Frappe site and sends no data to Auriga IT or any third party. The only messages it sends are reminder emails from your site to your own users, through your site's email account. These links will move to dedicated pages.
+TNA Management runs inside your own Frappe site and sends no data to Auriga IT or any third party. The only messages it sends are reminder emails from your site to your own users, through your site's email account. These links will move to dedicated pages.
 
 ## License
 
