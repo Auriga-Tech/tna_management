@@ -2,7 +2,7 @@ app_name = "tna_planner"
 app_title = "TNA Planner"
 app_publisher = "Auriga IT"
 app_description = "Time & Action (TNA) planning and tracking for manufacturing on ERPNext"
-app_email = ""
+app_email = "ronak@aurigait.com"
 app_license = "mit"
 
 required_apps = ["erpnext"]

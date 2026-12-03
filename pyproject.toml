@@ -1,7 +1,7 @@
 [project]
 name = "tna_planner"
 authors = [
-    { name = "Auriga IT" }
+    { name = "Auriga IT", email = "ronak@aurigait.com" }
 ]
 description = "Time & Action (TNA) planning and tracking for manufacturing on ERPNext"
 requires-python = ">=3.14"

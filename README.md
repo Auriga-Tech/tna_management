@@ -167,6 +167,10 @@ Run the tests on a site without other apps that change Sales Order validation; o
 
 Issues and pull requests are welcome. Please branch from `version-16`, add tests for behaviour changes, and run `pre-commit` before opening a PR.
 
+## Support
+
+Questions, bug reports and feature requests: open a GitHub issue, or email **ronak@aurigait.com**.
+
 ## License
 
 MIT. See [license.txt](license.txt).
